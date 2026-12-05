@@ -124,3 +124,8 @@ class TokenPayload(SQLModel):
 class NewPassword(SQLModel):
     token: str
     new_password: str = Field(min_length=8, max_length=128)
+
+
+# Modele tabel gry (sqlmodule, 2.19 pkt 4): import rejestruje je w
+# SQLModel.metadata, żeby widziały je init_db (create_all) i Alembic.
+from app.sqlmodule.models import *  # noqa: E402, F403
