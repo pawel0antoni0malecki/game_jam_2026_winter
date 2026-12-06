@@ -6,7 +6,15 @@ import {
 } from "@tanstack/react-router"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
-import { AuthLayout } from "@/components/Common/AuthLayout"
+
+import {
+  fieldClass,
+  footerLinkClass,
+  GameAuthLayout,
+  labelClass,
+  messageClass,
+  submitClass,
+} from "@/components/Common/GameAuthLayout"
 import {
   Form,
   FormControl,
@@ -20,20 +28,32 @@ import { LoadingButton } from "@/components/ui/loading-button"
 import { PasswordInput } from "@/components/ui/password-input"
 import useAuth, { isLoggedIn } from "@/hooks/useAuth"
 
+// Granice daty urodzenia, takie same jak w backendzie (app/models.py).
+const MIN_BIRTH_DATE = "1900-01-01"
+// dzisiejsza data w strefie gracza, w formacie RRRR-MM-DD (jak w <input type="date">)
+const today = () => new Date().toLocaleDateString("sv-SE")
+
 const formSchema = z
   .object({
-    email: z.email({ message: "Invalid email address" }),
-    full_name: z.string().min(1, { message: "Full Name is required" }),
+    full_name: z.string().min(1, { message: "Podaj imię" }),
+    email: z.email({ message: "Podaj poprawny adres e-mail" }),
+    birth_date: z
+      .string()
+      .min(1, { message: "Podaj datę urodzenia" })
+      .refine((value) => value <= today(), {
+        message: "Data urodzenia nie może być z przyszłości",
+      })
+      .refine((value) => value >= MIN_BIRTH_DATE, {
+        message: "Data urodzenia nie może być wcześniejsza niż 1900 rok",
+      }),
     password: z
       .string()
-      .min(1, { message: "Password is required" })
-      .min(8, { message: "Password must be at least 8 characters" }),
-    confirm_password: z
-      .string()
-      .min(1, { message: "Password confirmation is required" }),
+      .min(1, { message: "Podaj hasło" })
+      .min(8, { message: "Hasło musi mieć co najmniej 8 znaków" }),
+    confirm_password: z.string().min(1, { message: "Powtórz hasło" }),
   })
   .refine((data) => data.password === data.confirm_password, {
-    message: "The passwords don't match",
+    message: "Hasła nie są takie same",
     path: ["confirm_password"],
   })
 
@@ -51,7 +71,7 @@ export const Route = createFileRoute("/signup")({
   head: () => ({
     meta: [
       {
-        title: "Sign Up - FastAPI Template",
+        title: "Rejestracja",
       },
     ],
   }),
@@ -64,8 +84,9 @@ function SignUp() {
     mode: "onBlur",
     criteriaMode: "all",
     defaultValues: {
-      email: "",
       full_name: "",
+      email: "",
+      birth_date: "",
       password: "",
       confirm_password: "",
     },
@@ -73,115 +94,145 @@ function SignUp() {
 
   const onSubmit = (data: FormData) => {
     if (signUpMutation.isPending) return
-
-    // exclude confirm_password from submission data
+    // powtórzone hasło sprawdza tylko formularz, serwer go nie dostaje
     const { confirm_password: _confirm_password, ...submitData } = data
     signUpMutation.mutate(submitData)
   }
 
   return (
-    <AuthLayout>
+    <GameAuthLayout
+      title="Rejestracja"
+      footer={
+        <>
+          Masz już konto?{" "}
+          <RouterLink to="/login" className={footerLinkClass}>
+            Zaloguj się
+          </RouterLink>
+        </>
+      }
+    >
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className="flex flex-col gap-6"
+          // walidację robi zod (polskie komunikaty), nie dymki przeglądarki
+          noValidate
+          // odstęp między polami: 0.9rem = gap-4 (1rem) pomniejszony o 10%
+          className="flex flex-1 flex-col justify-center gap-[0.9rem] py-6"
         >
-          <div className="flex flex-col items-center gap-2 text-center">
-            <h1 className="text-2xl font-bold">Create an account</h1>
-          </div>
+          <FormField
+            control={form.control}
+            name="full_name"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel className={labelClass}>Imię</FormLabel>
+                <FormControl>
+                  <Input
+                    data-testid="full-name-input"
+                    placeholder="Jak cię zwać?"
+                    type="text"
+                    autoComplete="name"
+                    className={fieldClass}
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage className={messageClass} />
+              </FormItem>
+            )}
+          />
 
-          <div className="grid gap-4">
-            <FormField
-              control={form.control}
-              name="full_name"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Full Name</FormLabel>
-                  <FormControl>
-                    <Input
-                      data-testid="full-name-input"
-                      placeholder="User"
-                      type="text"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+          <FormField
+            control={form.control}
+            name="email"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel className={labelClass}>E-mail</FormLabel>
+                <FormControl>
+                  <Input
+                    data-testid="email-input"
+                    placeholder="twoj@adres.pl"
+                    type="email"
+                    autoComplete="email"
+                    className={fieldClass}
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage className={messageClass} />
+              </FormItem>
+            )}
+          />
 
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Email</FormLabel>
-                  <FormControl>
-                    <Input
-                      data-testid="email-input"
-                      placeholder="user@example.com"
-                      type="email"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+          <FormField
+            control={form.control}
+            name="birth_date"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel className={labelClass}>Data urodzenia</FormLabel>
+                <FormControl>
+                  <Input
+                    data-testid="birth-date-input"
+                    type="date"
+                    min={MIN_BIRTH_DATE}
+                    max={today()}
+                    autoComplete="bday"
+                    // ciemny kalendarz i ikonka pasujące do panelu
+                    className={`${fieldClass} [color-scheme:dark]`}
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage className={messageClass} />
+              </FormItem>
+            )}
+          />
 
-            <FormField
-              control={form.control}
-              name="password"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Password</FormLabel>
-                  <FormControl>
-                    <PasswordInput
-                      data-testid="password-input"
-                      placeholder="Password"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+          <FormField
+            control={form.control}
+            name="password"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel className={labelClass}>Hasło</FormLabel>
+                <FormControl>
+                  <PasswordInput
+                    data-testid="password-input"
+                    placeholder="Co najmniej 8 znaków"
+                    autoComplete="new-password"
+                    className={fieldClass}
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage className={messageClass} />
+              </FormItem>
+            )}
+          />
 
-            <FormField
-              control={form.control}
-              name="confirm_password"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Confirm Password</FormLabel>
-                  <FormControl>
-                    <PasswordInput
-                      data-testid="confirm-password-input"
-                      placeholder="Confirm Password"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+          <FormField
+            control={form.control}
+            name="confirm_password"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel className={labelClass}>Powtórz hasło</FormLabel>
+                <FormControl>
+                  <PasswordInput
+                    data-testid="confirm-password-input"
+                    placeholder="Powtórz hasło"
+                    autoComplete="new-password"
+                    className={fieldClass}
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage className={messageClass} />
+              </FormItem>
+            )}
+          />
 
-            <LoadingButton
-              type="submit"
-              className="w-full"
-              loading={signUpMutation.isPending}
-            >
-              Sign Up
-            </LoadingButton>
-          </div>
-
-          <div className="text-center text-sm">
-            Already have an account?{" "}
-            <RouterLink to="/login" className="underline underline-offset-4">
-              Log in
-            </RouterLink>
-          </div>
+          <LoadingButton
+            type="submit"
+            loading={signUpMutation.isPending}
+            className={submitClass}
+          >
+            Zarejestruj
+          </LoadingButton>
         </form>
       </Form>
-    </AuthLayout>
+    </GameAuthLayout>
   )
 }

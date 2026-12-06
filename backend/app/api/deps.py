@@ -12,6 +12,8 @@ from app.core import security
 from app.core.config import settings
 from app.core.db import engine
 from app.models import TokenPayload, User
+from app.sqlmodule import get_player_by_user_id
+from app.sqlmodule.models import Player
 
 reusable_oauth2 = OAuth2PasswordBearer(
     tokenUrl=f"{settings.API_V1_STR}/login/access-token"
@@ -55,3 +57,27 @@ def get_current_active_superuser(current_user: CurrentUser) -> User:
             status_code=403, detail="The user doesn't have enough privileges"
         )
     return current_user
+
+
+def get_current_player(session: SessionDep, current_user: CurrentUser) -> Player:
+    """Profil gry zalogowanego użytkownika, ustalony z tokena JWT.
+
+    Token -> użytkownik (get_current_user) -> profil gracza. player_id nigdy
+    nie przychodzi od klienta, więc gracz nie może działać na cudzym profilu.
+    """
+    player = get_player_by_user_id(session, current_user.id)
+    if player is None:
+        raise HTTPException(status_code=404, detail="Player profile not found")
+    return player
+
+
+CurrentPlayer = Annotated[Player, Depends(get_current_player)]
+
+
+def get_current_player_id(player: CurrentPlayer) -> int:
+    """Samo id gracza z tokena (wygodne w endpointach wołających sqlmodule)."""
+    assert player.id is not None
+    return player.id
+
+
+CurrentPlayerId = Annotated[int, Depends(get_current_player_id)]

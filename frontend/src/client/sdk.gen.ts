@@ -2,7 +2,7 @@
 
 import { type Client, type Options as Options2, type TDataShape, urlSearchParamsBodySerializer } from './client';
 import { client } from './client.gen';
-import type { itemsCreateItemData, itemsCreateItemErrors, itemsCreateItemResponses, itemsDeleteItemData, itemsDeleteItemErrors, itemsDeleteItemResponses, itemsReadItemData, itemsReadItemErrors, itemsReadItemResponses, itemsReadItemsData, itemsReadItemsErrors, itemsReadItemsResponses, itemsUpdateItemData, itemsUpdateItemErrors, itemsUpdateItemResponses, loginLoginAccessTokenData, loginLoginAccessTokenErrors, loginLoginAccessTokenResponses, loginRecoverPasswordData, loginRecoverPasswordErrors, loginRecoverPasswordHtmlContentData, loginRecoverPasswordHtmlContentErrors, loginRecoverPasswordHtmlContentResponses, loginRecoverPasswordResponses, loginResetPasswordData, loginResetPasswordErrors, loginResetPasswordResponses, loginTestTokenData, loginTestTokenResponses, privateCreateUserData, privateCreateUserErrors, privateCreateUserResponses, usersCreateUserData, usersCreateUserErrors, usersCreateUserResponses, usersDeleteUserData, usersDeleteUserErrors, usersDeleteUserMeData, usersDeleteUserMeResponses, usersDeleteUserResponses, usersReadUserByIdData, usersReadUserByIdErrors, usersReadUserByIdResponses, usersReadUserMeData, usersReadUserMeResponses, usersReadUsersData, usersReadUsersErrors, usersReadUsersResponses, usersRegisterUserData, usersRegisterUserErrors, usersRegisterUserResponses, usersUpdatePasswordMeData, usersUpdatePasswordMeErrors, usersUpdatePasswordMeResponses, usersUpdateUserData, usersUpdateUserErrors, usersUpdateUserMeData, usersUpdateUserMeErrors, usersUpdateUserMeResponses, usersUpdateUserResponses, utilsHealthCheckData, utilsHealthCheckResponses, utilsTestEmailData, utilsTestEmailErrors, utilsTestEmailResponses } from './types.gen';
+import type { adminActiveExpeditionsData, adminActiveExpeditionsResponses, adminAuditAllData, adminAuditAllErrors, adminAuditAllResponses, adminAuditPlayerData, adminAuditPlayerErrors, adminAuditPlayerResponses, adminClearInventoryData, adminClearInventoryErrors, adminClearInventoryResponses, adminCloseExpeditionData, adminCloseExpeditionErrors, adminCloseExpeditionResponses, adminCreateCharacterData, adminCreateCharacterErrors, adminCreateCharacterResponses, adminDeleteArtifactData, adminDeleteArtifactErrors, adminDeleteArtifactResponses, adminDeleteCharacterData, adminDeleteCharacterErrors, adminDeleteCharacterResponses, adminDeletePlayerProfileData, adminDeletePlayerProfileErrors, adminDeletePlayerProfileResponses, adminGrantArtifactData, adminGrantArtifactErrors, adminGrantArtifactResponses, adminGrantGoldData, adminGrantGoldErrors, adminGrantGoldResponses, adminGrantItemData, adminGrantItemErrors, adminGrantItemResponses, adminHealCharacterData, adminHealCharacterErrors, adminHealCharacterResponses, adminKillCharacterData, adminKillCharacterErrors, adminKillCharacterResponses, adminListPlayersData, adminListPlayersErrors, adminListPlayersResponses, adminMoveCharacterData, adminMoveCharacterErrors, adminMoveCharacterResponses, adminOverviewData, adminOverviewResponses, adminPlayerDumpData, adminPlayerDumpErrors, adminPlayerDumpResponses, adminRefreshRecruitmentData, adminRefreshRecruitmentErrors, adminRefreshRecruitmentResponses, adminReseedData, adminReseedResponses, adminResetAllData, adminResetAllErrors, adminResetAllResponses, adminResetPlayerData, adminResetPlayerErrors, adminResetPlayerResponses, adminSetBuildingData, adminSetBuildingErrors, adminSetBuildingResponses, adminSetProgressData, adminSetProgressErrors, adminSetProgressResponses, adminUpdateCharacterData, adminUpdateCharacterErrors, adminUpdateCharacterResponses, arenaActionData, arenaActionErrors, arenaActionResponses, arenaJoinData, arenaJoinResponses, arenaLeaveData, arenaLeaveResponses, arenaReadMatchData, arenaReadMatchErrors, arenaReadMatchResponses, arenaReadStatusData, arenaReadStatusResponses, arenaReadVersionData, arenaReadVersionErrors, arenaReadVersionResponses, expeditionEvacuateData, expeditionEvacuateErrors, expeditionEvacuateResponses, expeditionFightRewardsData, expeditionFightRewardsErrors, expeditionFightRewardsResponses, expeditionFinishData, expeditionFinishErrors, expeditionFinishResponses, expeditionManaRegenData, expeditionManaRegenResponses, expeditionReadExpeditionData, expeditionReadExpeditionResponses, expeditionSaveStateData, expeditionSaveStateErrors, expeditionSaveStateResponses, expeditionStartData, expeditionStartErrors, expeditionStartResponses, gameAddItemData, gameAddItemErrors, gameAddItemResponses, gameChangeStatsData, gameChangeStatsErrors, gameChangeStatsResponses, gameCheckItemPlacementData, gameCheckItemPlacementErrors, gameCheckItemPlacementResponses, gameCreatePlayerData, gameCreatePlayerErrors, gameCreatePlayerResponses, gameDeleteArtifactData, gameDeleteArtifactErrors, gameDeleteArtifactResponses, gameDiscardItemData, gameDiscardItemErrors, gameDiscardItemResponses, gameDismissNoticeData, gameDismissNoticeErrors, gameDismissNoticeResponses, gameEquipData, gameEquipErrors, gameEquipResponses, gameHealData, gameHealErrors, gameHealResponses, gameMoveData, gameMoveErrors, gameMoveResponses, gamePlaceArtifactData, gamePlaceArtifactErrors, gamePlaceArtifactResponses, gamePlaceItemData, gamePlaceItemErrors, gamePlaceItemResponses, gameReadAllListsData, gameReadAllListsResponses, gameReadArtifactCatalogData, gameReadArtifactCatalogResponses, gameReadArtifactsData, gameReadArtifactsResponses, gameReadCemeteryData, gameReadCemeteryResponses, gameReadCharacterData, gameReadCharacterErrors, gameReadCharacterResponses, gameReadClassesData, gameReadClassesResponses, gameReadCombatStatsData, gameReadCombatStatsErrors, gameReadCombatStatsResponses, gameReadEnemyCatalogData, gameReadEnemyCatalogResponses, gameReadInventoryData, gameReadInventoryResponses, gameReadItemCatalogData, gameReadItemCatalogResponses, gameReadLeaderboardData, gameReadLeaderboardErrors, gameReadLeaderboardResponses, gameReadListData, gameReadListErrors, gameReadListResponses, gameReadNoticesData, gameReadNoticesResponses, gameReadPlayerData, gameReadPlayerResponses, gameReadPlayerStatsData, gameReadPlayerStatsResponses, gameReadPricesData, gameReadPricesResponses, gameReadSkillsData, gameReadSkillsErrors, gameReadSkillsResponses, gameRecruitData, gameRecruitErrors, gameRecruitResponses, gameRerollData, gameRerollResponses, gameSwapData, gameSwapErrors, gameSwapResponses, gameUnequipData, gameUnequipErrors, gameUnequipResponses, gameUpdateNickData, gameUpdateNickErrors, gameUpdateNickResponses, gameUpgradeBuildingData, gameUpgradeBuildingErrors, gameUpgradeBuildingResponses, gameUpgradeGearData, gameUpgradeGearErrors, gameUpgradeGearResponses, gameUseItemData, gameUseItemErrors, gameUseItemResponses, itemsCreateItemData, itemsCreateItemErrors, itemsCreateItemResponses, itemsDeleteItemData, itemsDeleteItemErrors, itemsDeleteItemResponses, itemsReadItemData, itemsReadItemErrors, itemsReadItemResponses, itemsReadItemsData, itemsReadItemsErrors, itemsReadItemsResponses, itemsUpdateItemData, itemsUpdateItemErrors, itemsUpdateItemResponses, loginLoginAccessTokenData, loginLoginAccessTokenErrors, loginLoginAccessTokenResponses, loginRecoverPasswordData, loginRecoverPasswordErrors, loginRecoverPasswordHtmlContentData, loginRecoverPasswordHtmlContentErrors, loginRecoverPasswordHtmlContentResponses, loginRecoverPasswordResponses, loginResetPasswordData, loginResetPasswordErrors, loginResetPasswordResponses, loginTestTokenData, loginTestTokenResponses, privateCreateUserData, privateCreateUserErrors, privateCreateUserResponses, usersCreateUserData, usersCreateUserErrors, usersCreateUserResponses, usersDeleteUserData, usersDeleteUserErrors, usersDeleteUserMeData, usersDeleteUserMeResponses, usersDeleteUserResponses, usersReadUserByIdData, usersReadUserByIdErrors, usersReadUserByIdResponses, usersReadUserMeData, usersReadUserMeResponses, usersReadUsersData, usersReadUsersErrors, usersReadUsersResponses, usersRegisterUserData, usersRegisterUserErrors, usersRegisterUserResponses, usersUpdatePasswordMeData, usersUpdatePasswordMeErrors, usersUpdatePasswordMeResponses, usersUpdateUserData, usersUpdateUserErrors, usersUpdateUserMeData, usersUpdateUserMeErrors, usersUpdateUserMeResponses, usersUpdateUserResponses, utilsHealthCheckData, utilsHealthCheckResponses, utilsTestEmailData, utilsTestEmailErrors, utilsTestEmailResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -360,6 +360,1073 @@ export class ItemsService {
                 'Content-Type': 'application/json',
                 ...options.headers
             }
+        });
+    }
+}
+
+export class GameService {
+    /**
+     * Read Player
+     */
+    public static readPlayer<ThrowOnError extends boolean = true>(options?: Options<gameReadPlayerData, ThrowOnError>) {
+        return (options?.client ?? client).get<gameReadPlayerResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/player',
+            ...options
+        });
+    }
+    
+    /**
+     * Create Player
+     *
+     * Tworzy profil gry zalogowanego użytkownika (raz na konto).
+     */
+    public static createPlayer<ThrowOnError extends boolean = true>(options: Options<gameCreatePlayerData, ThrowOnError>) {
+        return (options.client ?? client).post<gameCreatePlayerResponses, gameCreatePlayerErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/player',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Read Notices
+     *
+     * Powiadomienia do pokazania (np. nowi bohaterowie po śmierci drużyny).
+     */
+    public static readNotices<ThrowOnError extends boolean = true>(options?: Options<gameReadNoticesData, ThrowOnError>) {
+        return (options?.client ?? client).get<gameReadNoticesResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/notices',
+            ...options
+        });
+    }
+    
+    /**
+     * Dismiss Notice
+     *
+     * Gracz zamknął powiadomienie.
+     */
+    public static dismissNotice<ThrowOnError extends boolean = true>(options: Options<gameDismissNoticeData, ThrowOnError>) {
+        return (options.client ?? client).delete<gameDismissNoticeResponses, gameDismissNoticeErrors, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/notices/{notice_id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Update Nick
+     */
+    public static updateNick<ThrowOnError extends boolean = true>(options: Options<gameUpdateNickData, ThrowOnError>) {
+        return (options.client ?? client).patch<gameUpdateNickResponses, gameUpdateNickErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/player/nick',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Read Player Stats
+     */
+    public static readPlayerStats<ThrowOnError extends boolean = true>(options?: Options<gameReadPlayerStatsData, ThrowOnError>) {
+        return (options?.client ?? client).get<gameReadPlayerStatsResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/player/stats',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Leaderboard
+     */
+    public static readLeaderboard<ThrowOnError extends boolean = true>(options?: Options<gameReadLeaderboardData, ThrowOnError>) {
+        return (options?.client ?? client).get<gameReadLeaderboardResponses, gameReadLeaderboardErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/leaderboard',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Classes
+     */
+    public static readClasses<ThrowOnError extends boolean = true>(options?: Options<gameReadClassesData, ThrowOnError>) {
+        return (options?.client ?? client).get<gameReadClassesResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/catalog/classes',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Skills
+     */
+    public static readSkills<ThrowOnError extends boolean = true>(options?: Options<gameReadSkillsData, ThrowOnError>) {
+        return (options?.client ?? client).get<gameReadSkillsResponses, gameReadSkillsErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/catalog/skills',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Enemy Catalog
+     *
+     * Przeciwnicy i bossowie z umiejętnościami (walka liczona przez klienta).
+     */
+    public static readEnemyCatalog<ThrowOnError extends boolean = true>(options?: Options<gameReadEnemyCatalogData, ThrowOnError>) {
+        return (options?.client ?? client).get<gameReadEnemyCatalogResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/catalog/enemies',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Artifact Catalog
+     */
+    public static readArtifactCatalog<ThrowOnError extends boolean = true>(options?: Options<gameReadArtifactCatalogData, ThrowOnError>) {
+        return (options?.client ?? client).get<gameReadArtifactCatalogResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/catalog/artifacts',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Item Catalog
+     */
+    public static readItemCatalog<ThrowOnError extends boolean = true>(options?: Options<gameReadItemCatalogData, ThrowOnError>) {
+        return (options?.client ?? client).get<gameReadItemCatalogResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/catalog/items',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Prices
+     *
+     * Ceny leczenia i odblokowania miejsc w lecznicy, psychiatryku, karczmie.
+     */
+    public static readPrices<ThrowOnError extends boolean = true>(options?: Options<gameReadPricesData, ThrowOnError>) {
+        return (options?.client ?? client).get<gameReadPricesResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/catalog/prices',
+            ...options
+        });
+    }
+    
+    /**
+     * Read All Lists
+     */
+    public static readAllLists<ThrowOnError extends boolean = true>(options?: Options<gameReadAllListsData, ThrowOnError>) {
+        return (options?.client ?? client).get<gameReadAllListsResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/lists',
+            ...options
+        });
+    }
+    
+    /**
+     * Read List
+     */
+    public static readList<ThrowOnError extends boolean = true>(options: Options<gameReadListData, ThrowOnError>) {
+        return (options.client ?? client).get<gameReadListResponses, gameReadListErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/lists/{list_type}',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Cemetery
+     */
+    public static readCemetery<ThrowOnError extends boolean = true>(options?: Options<gameReadCemeteryData, ThrowOnError>) {
+        return (options?.client ?? client).get<gameReadCemeteryResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/cemetery',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Character
+     */
+    public static readCharacter<ThrowOnError extends boolean = true>(options: Options<gameReadCharacterData, ThrowOnError>) {
+        return (options.client ?? client).get<gameReadCharacterResponses, gameReadCharacterErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/characters/{character_id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Combat Stats
+     */
+    public static readCombatStats<ThrowOnError extends boolean = true>(options: Options<gameReadCombatStatsData, ThrowOnError>) {
+        return (options.client ?? client).get<gameReadCombatStatsResponses, gameReadCombatStatsErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/characters/{character_id}/combat-stats',
+            ...options
+        });
+    }
+    
+    /**
+     * Recruit
+     *
+     * Rekrutacja z karczmy za złoto, na koniec listy active.
+     */
+    public static recruit<ThrowOnError extends boolean = true>(options: Options<gameRecruitData, ThrowOnError>) {
+        return (options.client ?? client).post<gameRecruitResponses, gameRecruitErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/characters/{character_id}/recruit',
+            ...options
+        });
+    }
+    
+    /**
+     * Move
+     */
+    public static move<ThrowOnError extends boolean = true>(options: Options<gameMoveData, ThrowOnError>) {
+        return (options.client ?? client).post<gameMoveResponses, gameMoveErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/characters/{character_id}/move',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Swap
+     */
+    public static swap<ThrowOnError extends boolean = true>(options: Options<gameSwapData, ThrowOnError>) {
+        return (options.client ?? client).post<gameSwapResponses, gameSwapErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/characters/swap',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Upgrade Gear
+     */
+    public static upgradeGear<ThrowOnError extends boolean = true>(options: Options<gameUpgradeGearData, ThrowOnError>) {
+        return (options.client ?? client).post<gameUpgradeGearResponses, gameUpgradeGearErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/characters/{character_id}/upgrade',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Heal
+     */
+    public static heal<ThrowOnError extends boolean = true>(options: Options<gameHealData, ThrowOnError>) {
+        return (options.client ?? client).post<gameHealResponses, gameHealErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/characters/{character_id}/heal',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Change Stats
+     *
+     * Zmiana zdrowia, psychiki i many policzona przez klienta (śmierć automatyczna).
+     */
+    public static changeStats<ThrowOnError extends boolean = true>(options: Options<gameChangeStatsData, ThrowOnError>) {
+        return (options.client ?? client).post<gameChangeStatsResponses, gameChangeStatsErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/characters/{character_id}/stats',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Unequip
+     */
+    public static unequip<ThrowOnError extends boolean = true>(options: Options<gameUnequipData, ThrowOnError>) {
+        return (options.client ?? client).delete<gameUnequipResponses, gameUnequipErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/characters/{character_id}/artifact',
+            ...options
+        });
+    }
+    
+    /**
+     * Equip
+     */
+    public static equip<ThrowOnError extends boolean = true>(options: Options<gameEquipData, ThrowOnError>) {
+        return (options.client ?? client).put<gameEquipResponses, gameEquipErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/characters/{character_id}/artifact',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Reroll
+     *
+     * Płatne losowanie listy rekrutacji od nowa.
+     */
+    public static reroll<ThrowOnError extends boolean = true>(options?: Options<gameRerollData, ThrowOnError>) {
+        return (options?.client ?? client).post<gameRerollResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/recruitment/reroll',
+            ...options
+        });
+    }
+    
+    /**
+     * Upgrade Building
+     */
+    public static upgradeBuilding<ThrowOnError extends boolean = true>(options: Options<gameUpgradeBuildingData, ThrowOnError>) {
+        return (options.client ?? client).post<gameUpgradeBuildingResponses, gameUpgradeBuildingErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/buildings/{building}/upgrade',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Artifacts
+     */
+    public static readArtifacts<ThrowOnError extends boolean = true>(options?: Options<gameReadArtifactsData, ThrowOnError>) {
+        return (options?.client ?? client).get<gameReadArtifactsResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/artifacts',
+            ...options
+        });
+    }
+    
+    /**
+     * Place Artifact
+     *
+     * Kładzie albo przesuwa artefakt na pole ekwipunku (np. przeciągnięcie).
+     */
+    public static placeArtifact<ThrowOnError extends boolean = true>(options: Options<gamePlaceArtifactData, ThrowOnError>) {
+        return (options.client ?? client).put<gamePlaceArtifactResponses, gamePlaceArtifactErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/artifacts/{artifact_id}/position',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Delete Artifact
+     */
+    public static deleteArtifact<ThrowOnError extends boolean = true>(options: Options<gameDeleteArtifactData, ThrowOnError>) {
+        return (options.client ?? client).delete<gameDeleteArtifactResponses, gameDeleteArtifactErrors, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/artifacts/{artifact_id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Inventory
+     */
+    public static readInventory<ThrowOnError extends boolean = true>(options?: Options<gameReadInventoryData, ThrowOnError>) {
+        return (options?.client ?? client).get<gameReadInventoryResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/inventory',
+            ...options
+        });
+    }
+    
+    /**
+     * Add Item
+     *
+     * Dodaje przedmiot (np. ze skrzyni po wyprawie) w podanym miejscu siatki.
+     */
+    public static addItem<ThrowOnError extends boolean = true>(options: Options<gameAddItemData, ThrowOnError>) {
+        return (options.client ?? client).post<gameAddItemResponses, gameAddItemErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/inventory',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Place Item
+     */
+    public static placeItem<ThrowOnError extends boolean = true>(options: Options<gamePlaceItemData, ThrowOnError>) {
+        return (options.client ?? client).put<gamePlaceItemResponses, gamePlaceItemErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/inventory/{item_id}/position',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Check Item Placement
+     *
+     * Czy przedmiot zmieści się w miejscu (bez zapisu).
+     */
+    public static checkItemPlacement<ThrowOnError extends boolean = true>(options: Options<gameCheckItemPlacementData, ThrowOnError>) {
+        return (options.client ?? client).post<gameCheckItemPlacementResponses, gameCheckItemPlacementErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/inventory/{item_id}/check',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Use Item
+     */
+    public static useItem<ThrowOnError extends boolean = true>(options: Options<gameUseItemData, ThrowOnError>) {
+        return (options.client ?? client).post<gameUseItemResponses, gameUseItemErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/inventory/{item_id}/use',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Discard Item
+     *
+     * Niszczy przedmiot (wyrzucony poza siatkę), bez efektu.
+     */
+    public static discardItem<ThrowOnError extends boolean = true>(options: Options<gameDiscardItemData, ThrowOnError>) {
+        return (options.client ?? client).delete<gameDiscardItemResponses, gameDiscardItemErrors, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/inventory/{item_id}',
+            ...options
+        });
+    }
+}
+
+export class ExpeditionService {
+    /**
+     * Read Expedition
+     *
+     * Stan aktywnej wyprawy (wznowienie po zalogowaniu) albo null.
+     */
+    public static readExpedition<ThrowOnError extends boolean = true>(options?: Options<expeditionReadExpeditionData, ThrowOnError>) {
+        return (options?.client ?? client).get<expeditionReadExpeditionResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/expedition',
+            ...options
+        });
+    }
+    
+    /**
+     * Start
+     */
+    public static start<ThrowOnError extends boolean = true>(options: Options<expeditionStartData, ThrowOnError>) {
+        return (options.client ?? client).post<expeditionStartResponses, expeditionStartErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/expedition/start',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Save State
+     */
+    public static saveState<ThrowOnError extends boolean = true>(options: Options<expeditionSaveStateData, ThrowOnError>) {
+        return (options.client ?? client).put<expeditionSaveStateResponses, expeditionSaveStateErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/expedition/state',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Fight Rewards
+     *
+     * Nagrody za wygraną walkę; powtórzone fight_id daje 409.
+     */
+    public static fightRewards<ThrowOnError extends boolean = true>(options: Options<expeditionFightRewardsData, ThrowOnError>) {
+        return (options.client ?? client).post<expeditionFightRewardsResponses, expeditionFightRewardsErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/expedition/fights',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Mana Regen
+     *
+     * Po każdym pokoju: regeneracja many magów z drużyny.
+     */
+    public static manaRegen<ThrowOnError extends boolean = true>(options?: Options<expeditionManaRegenData, ThrowOnError>) {
+        return (options?.client ?? client).post<expeditionManaRegenResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/expedition/mana-regen',
+            ...options
+        });
+    }
+    
+    /**
+     * Evacuate
+     *
+     * Umiejętność Przeniesienie: postać na skraju śmierci wraca na listę active.
+     */
+    public static evacuate<ThrowOnError extends boolean = true>(options: Options<expeditionEvacuateData, ThrowOnError>) {
+        return (options.client ?? client).post<expeditionEvacuateResponses, expeditionEvacuateErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/expedition/evacuate/{character_id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Finish
+     *
+     * Koniec wyprawy (success=false także dla porzucenia).
+     */
+    public static finish<ThrowOnError extends boolean = true>(options: Options<expeditionFinishData, ThrowOnError>) {
+        return (options.client ?? client).post<expeditionFinishResponses, expeditionFinishErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/expedition/finish',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+}
+
+export class ArenaService {
+    /**
+     * Read Status
+     *
+     * Czekam w kolejce / mam walkę (match_id) / nic. Odpytywane w kolejce.
+     */
+    public static readStatus<ThrowOnError extends boolean = true>(options?: Options<arenaReadStatusData, ThrowOnError>) {
+        return (options?.client ?? client).get<arenaReadStatusResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/arena',
+            ...options
+        });
+    }
+    
+    /**
+     * Join
+     *
+     * „Walcz”: walka z pierwszym czekającym graczem albo miejsce w kolejce.
+     */
+    public static join<ThrowOnError extends boolean = true>(options?: Options<arenaJoinData, ThrowOnError>) {
+        return (options?.client ?? client).post<arenaJoinResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/arena/join',
+            ...options
+        });
+    }
+    
+    /**
+     * Leave
+     */
+    public static leave<ThrowOnError extends boolean = true>(options?: Options<arenaLeaveData, ThrowOnError>) {
+        return (options?.client ?? client).post<arenaLeaveResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/arena/leave',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Version
+     *
+     * Wersja stanu walki: starsza u klienta = pobierz pełny stan.
+     */
+    public static readVersion<ThrowOnError extends boolean = true>(options: Options<arenaReadVersionData, ThrowOnError>) {
+        return (options.client ?? client).get<arenaReadVersionResponses, arenaReadVersionErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/arena/matches/{match_id}/version',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Match
+     */
+    public static readMatch<ThrowOnError extends boolean = true>(options: Options<arenaReadMatchData, ThrowOnError>) {
+        return (options.client ?? client).get<arenaReadMatchResponses, arenaReadMatchErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/arena/matches/{match_id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Action
+     *
+     * Ruch jedną postacią; serwer liczy trafienie i obrażenia.
+     */
+    public static action<ThrowOnError extends boolean = true>(options: Options<arenaActionData, ThrowOnError>) {
+        return (options.client ?? client).post<arenaActionResponses, arenaActionErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/game/arena/matches/{match_id}/action',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+}
+
+export class AdminService {
+    /**
+     * List Players
+     */
+    public static listPlayers<ThrowOnError extends boolean = true>(options?: Options<adminListPlayersData, ThrowOnError>) {
+        return (options?.client ?? client).get<adminListPlayersResponses, adminListPlayersErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/game/players',
+            ...options
+        });
+    }
+    
+    /**
+     * Delete Player Profile
+     *
+     * Usuwa profil gry (konto zostaje). Wymaga ?confirm=true.
+     */
+    public static deletePlayerProfile<ThrowOnError extends boolean = true>(options: Options<adminDeletePlayerProfileData, ThrowOnError>) {
+        return (options.client ?? client).delete<adminDeletePlayerProfileResponses, adminDeletePlayerProfileErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/game/players/{player_id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Player Dump
+     */
+    public static playerDump<ThrowOnError extends boolean = true>(options: Options<adminPlayerDumpData, ThrowOnError>) {
+        return (options.client ?? client).get<adminPlayerDumpResponses, adminPlayerDumpErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/game/players/{player_id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Overview
+     */
+    public static overview<ThrowOnError extends boolean = true>(options?: Options<adminOverviewData, ThrowOnError>) {
+        return (options?.client ?? client).get<adminOverviewResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/game/overview',
+            ...options
+        });
+    }
+    
+    /**
+     * Active Expeditions
+     */
+    public static activeExpeditions<ThrowOnError extends boolean = true>(options?: Options<adminActiveExpeditionsData, ThrowOnError>) {
+        return (options?.client ?? client).get<adminActiveExpeditionsResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/game/expeditions',
+            ...options
+        });
+    }
+    
+    /**
+     * Audit Player
+     */
+    public static auditPlayer<ThrowOnError extends boolean = true>(options: Options<adminAuditPlayerData, ThrowOnError>) {
+        return (options.client ?? client).get<adminAuditPlayerResponses, adminAuditPlayerErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/game/players/{player_id}/audit',
+            ...options
+        });
+    }
+    
+    /**
+     * Audit All
+     */
+    public static auditAll<ThrowOnError extends boolean = true>(options?: Options<adminAuditAllData, ThrowOnError>) {
+        return (options?.client ?? client).get<adminAuditAllResponses, adminAuditAllErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/game/audit',
+            ...options
+        });
+    }
+    
+    /**
+     * Grant Gold
+     */
+    public static grantGold<ThrowOnError extends boolean = true>(options: Options<adminGrantGoldData, ThrowOnError>) {
+        return (options.client ?? client).post<adminGrantGoldResponses, adminGrantGoldErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/game/players/{player_id}/gold',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Set Progress
+     */
+    public static setProgress<ThrowOnError extends boolean = true>(options: Options<adminSetProgressData, ThrowOnError>) {
+        return (options.client ?? client).put<adminSetProgressResponses, adminSetProgressErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/game/players/{player_id}/progress',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Set Building
+     */
+    public static setBuilding<ThrowOnError extends boolean = true>(options: Options<adminSetBuildingData, ThrowOnError>) {
+        return (options.client ?? client).put<adminSetBuildingResponses, adminSetBuildingErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/game/players/{player_id}/buildings/{building}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Grant Artifact
+     */
+    public static grantArtifact<ThrowOnError extends boolean = true>(options: Options<adminGrantArtifactData, ThrowOnError>) {
+        return (options.client ?? client).post<adminGrantArtifactResponses, adminGrantArtifactErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/game/players/{player_id}/artifacts',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Grant Item
+     */
+    public static grantItem<ThrowOnError extends boolean = true>(options: Options<adminGrantItemData, ThrowOnError>) {
+        return (options.client ?? client).post<adminGrantItemResponses, adminGrantItemErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/game/players/{player_id}/items',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Delete Artifact
+     */
+    public static deleteArtifact<ThrowOnError extends boolean = true>(options: Options<adminDeleteArtifactData, ThrowOnError>) {
+        return (options.client ?? client).delete<adminDeleteArtifactResponses, adminDeleteArtifactErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/game/artifacts/{artifact_id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Clear Inventory
+     */
+    public static clearInventory<ThrowOnError extends boolean = true>(options: Options<adminClearInventoryData, ThrowOnError>) {
+        return (options.client ?? client).delete<adminClearInventoryResponses, adminClearInventoryErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/game/players/{player_id}/inventory',
+            ...options
+        });
+    }
+    
+    /**
+     * Create Character
+     */
+    public static createCharacter<ThrowOnError extends boolean = true>(options: Options<adminCreateCharacterData, ThrowOnError>) {
+        return (options.client ?? client).post<adminCreateCharacterResponses, adminCreateCharacterErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/game/players/{player_id}/characters',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Delete Character
+     */
+    public static deleteCharacter<ThrowOnError extends boolean = true>(options: Options<adminDeleteCharacterData, ThrowOnError>) {
+        return (options.client ?? client).delete<adminDeleteCharacterResponses, adminDeleteCharacterErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/game/characters/{character_id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Update Character
+     */
+    public static updateCharacter<ThrowOnError extends boolean = true>(options: Options<adminUpdateCharacterData, ThrowOnError>) {
+        return (options.client ?? client).patch<adminUpdateCharacterResponses, adminUpdateCharacterErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/game/characters/{character_id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Heal Character
+     */
+    public static healCharacter<ThrowOnError extends boolean = true>(options: Options<adminHealCharacterData, ThrowOnError>) {
+        return (options.client ?? client).post<adminHealCharacterResponses, adminHealCharacterErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/game/characters/{character_id}/heal',
+            ...options
+        });
+    }
+    
+    /**
+     * Move Character
+     */
+    public static moveCharacter<ThrowOnError extends boolean = true>(options: Options<adminMoveCharacterData, ThrowOnError>) {
+        return (options.client ?? client).post<adminMoveCharacterResponses, adminMoveCharacterErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/game/characters/{character_id}/move',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Kill Character
+     */
+    public static killCharacter<ThrowOnError extends boolean = true>(options: Options<adminKillCharacterData, ThrowOnError>) {
+        return (options.client ?? client).post<adminKillCharacterResponses, adminKillCharacterErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/game/characters/{character_id}/kill',
+            ...options
+        });
+    }
+    
+    /**
+     * Refresh Recruitment
+     */
+    public static refreshRecruitment<ThrowOnError extends boolean = true>(options: Options<adminRefreshRecruitmentData, ThrowOnError>) {
+        return (options.client ?? client).post<adminRefreshRecruitmentResponses, adminRefreshRecruitmentErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/game/players/{player_id}/recruitment/refresh',
+            ...options
+        });
+    }
+    
+    /**
+     * Close Expedition
+     */
+    public static closeExpedition<ThrowOnError extends boolean = true>(options: Options<adminCloseExpeditionData, ThrowOnError>) {
+        return (options.client ?? client).post<adminCloseExpeditionResponses, adminCloseExpeditionErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/game/players/{player_id}/expedition/close',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Reset Player
+     */
+    public static resetPlayer<ThrowOnError extends boolean = true>(options: Options<adminResetPlayerData, ThrowOnError>) {
+        return (options.client ?? client).post<adminResetPlayerResponses, adminResetPlayerErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/game/players/{player_id}/reset',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Reset All
+     *
+     * Usuwa dane gry wszystkich graczy. Wymaga frazy "RESET ALL".
+     */
+    public static resetAll<ThrowOnError extends boolean = true>(options: Options<adminResetAllData, ThrowOnError>) {
+        return (options.client ?? client).post<adminResetAllResponses, adminResetAllErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/game/reset-all',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Reseed
+     */
+    public static reseed<ThrowOnError extends boolean = true>(options?: Options<adminReseedData, ThrowOnError>) {
+        return (options?.client ?? client).post<adminReseedResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/admin/game/static-data/reseed',
+            ...options
         });
     }
 }

@@ -1,10 +1,9 @@
 import { expect, test } from "@playwright/test"
-import { firstSuperuser, firstSuperuserPassword } from "./config.ts"
 import { createUser } from "./utils/privateApi.ts"
 import { randomEmail, randomPassword } from "./utils/random"
 import { logInUser, logOutUser } from "./utils/user"
 
-const tabs = ["My profile", "Password", "Danger zone"]
+const tabs = ["My profile", "Password", "Dźwięk", "Danger zone"]
 
 test("My profile tab is active by default", async ({ page }) => {
   await page.goto("/settings")
@@ -202,55 +201,61 @@ test.describe("Change password validation", () => {
   })
 })
 
-test("Appearance button is visible in sidebar", async ({ page }) => {
-  await page.goto("/settings")
-  await expect(page.getByTestId("theme-button")).toBeVisible()
-})
+// --- dźwięk: trzy podpisane suwaki głośności ---------------------------------------
 
-test("User can switch between theme modes", async ({ page }) => {
-  await page.goto("/settings")
+test.describe("Ustawienia dźwięku", () => {
+  const CHANNELS = [
+    { id: "effects", label: "Efekty", initial: "80%" },
+    { id: "music", label: "Tło", initial: "60%" },
+    { id: "voice", label: "Mowa", initial: "80%" },
+  ]
 
-  await page.getByTestId("theme-button").click()
-  await page.getByTestId("dark-mode").click()
-  await expect(page.locator("html")).toHaveClass(/dark/)
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/settings")
+    await page.evaluate(() => localStorage.removeItem("game-volume"))
+    await page.reload()
+    await page.getByRole("tab", { name: "Dźwięk" }).click()
+  })
 
-  await expect(page.getByTestId("dark-mode")).not.toBeVisible()
+  test("Trzy suwaki podpisane: Efekty, Tło, Mowa", async ({ page }) => {
+    await expect(page.getByRole("slider")).toHaveCount(3)
+    for (const { id, label, initial } of CHANNELS) {
+      // podpis połączony z suwakiem
+      const slider = page.getByLabel(label, { exact: true })
+      await expect(slider).toHaveAttribute("id", `volume-${id}`)
+      await expect(slider).toHaveAttribute("min", "0")
+      await expect(slider).toHaveAttribute("max", "100")
+      await expect(page.getByTestId(`volume-${id}-value`)).toHaveText(initial)
+    }
+  })
 
-  await page.getByTestId("theme-button").click()
-  await page.getByTestId("light-mode").click()
-  await expect(page.locator("html")).toHaveClass(/light/)
-})
+  test("Każdy suwak zmienia tylko swoją część dźwięku i zostaje po odświeżeniu", async ({
+    page,
+  }) => {
+    await page.getByLabel("Tło", { exact: true }).fill("25")
+    await expect(page.getByTestId("volume-music-value")).toHaveText("25%")
+    await expect(page.getByTestId("volume-effects-value")).toHaveText("80%")
+    await expect(page.getByTestId("volume-voice-value")).toHaveText("80%")
 
-test("Selected mode is preserved across sessions", async ({ page }) => {
-  await page.goto("/settings")
-
-  await page.getByTestId("theme-button").click()
-  if (
-    await page.evaluate(() =>
-      document.documentElement.classList.contains("dark"),
+    await page.getByLabel("Mowa", { exact: true }).fill("0")
+    await page.getByLabel("Efekty", { exact: true }).fill("100")
+    const saved = await page.evaluate(() =>
+      JSON.parse(localStorage.getItem("game-volume") ?? "{}"),
     )
-  ) {
-    await page.getByTestId("light-mode").click()
-    await page.getByTestId("theme-button").click()
-  }
+    expect(saved).toEqual({ effects: 100, music: 25, voice: 0 })
 
-  const isLightMode = await page.evaluate(() =>
-    document.documentElement.classList.contains("light"),
-  )
-  expect(isLightMode).toBe(true)
+    await page.reload()
+    await page.getByRole("tab", { name: "Dźwięk" }).click()
+    await expect(page.getByTestId("volume-effects-value")).toHaveText("100%")
+    await expect(page.getByTestId("volume-music-value")).toHaveText("25%")
+    await expect(page.getByTestId("volume-voice-value")).toHaveText("0%")
+  })
 
-  await page.getByTestId("theme-button").click()
-  await page.getByTestId("dark-mode").click()
-  let isDarkMode = await page.evaluate(() =>
-    document.documentElement.classList.contains("dark"),
-  )
-  expect(isDarkMode).toBe(true)
-
-  await logOutUser(page)
-  await logInUser(page, firstSuperuser, firstSuperuserPassword)
-
-  isDarkMode = await page.evaluate(() =>
-    document.documentElement.classList.contains("dark"),
-  )
-  expect(isDarkMode).toBe(true)
+  test("Klawiatura: strzałki zmieniają głośność o 1", async ({ page }) => {
+    const slider = page.getByLabel("Efekty", { exact: true })
+    await slider.focus()
+    await page.keyboard.press("ArrowLeft")
+    await page.keyboard.press("ArrowLeft")
+    await expect(page.getByTestId("volume-effects-value")).toHaveText("78%")
+  })
 })

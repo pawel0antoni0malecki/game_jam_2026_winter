@@ -5,8 +5,10 @@ from fastapi import FastAPI
 from fastapi.routing import APIRoute
 from starlette.middleware.cors import CORSMiddleware
 
+from app.api.game_errors import game_error_handler
 from app.api.main import api_router
 from app.core.config import settings
+from app.sqlmodule.exceptions import GameError
 
 FRONTEND_DIR = Path(__file__).parent / "frontend"
 
@@ -32,5 +34,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.add_exception_handler(GameError, game_error_handler)
 app.include_router(api_router, prefix=settings.API_V1_STR)
 app.frontend("/", directory=FRONTEND_DIR)

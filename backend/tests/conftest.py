@@ -2,7 +2,7 @@ from collections.abc import Generator
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlmodel import Session, delete
+from sqlmodel import Session, col, delete, select
 
 from app.core.config import settings
 from app.core.db import engine, init_db
@@ -14,13 +14,21 @@ from tests.utils.utils import get_superuser_token_headers
 
 @pytest.fixture(scope="session", autouse=True)
 def db() -> Generator[Session]:
+    """Sesja na całe testy; na końcu usuwa tylko to, co testy dodały.
+
+    Testy działają na tej samej bazie co lokalna gra, więc nie wolno czyścić
+    całych tabel: zapamiętujemy istniejących użytkowników i przedmioty, a po
+    testach kasujemy resztę. Profile graczy nowych użytkowników znikają razem
+    z nimi (ON DELETE CASCADE).
+    """
     with Session(engine) as session:
         init_db(session)
+        user_ids = set(session.exec(select(User.id)).all())
+        item_ids = set(session.exec(select(Item.id)).all())
         yield session
-        statement = delete(Item)
-        session.execute(statement)
-        statement = delete(User)
-        session.execute(statement)
+        session.rollback()
+        session.exec(delete(Item).where(col(Item.id).not_in(item_ids)))
+        session.exec(delete(User).where(col(User.id).not_in(user_ids)))
         session.commit()
 
 
