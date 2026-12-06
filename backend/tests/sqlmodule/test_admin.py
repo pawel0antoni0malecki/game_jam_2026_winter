@@ -33,6 +33,7 @@ from app.sqlmodule import (
     admin_set_character,
     admin_set_player_progress,
     apply_fight_rewards,
+    config,
     get_cemetery,
     get_inventory,
     get_player_stats,
@@ -45,7 +46,7 @@ from app.sqlmodule.exceptions import (
     NoActiveExpeditionError,
     NotFoundError,
 )
-from app.sqlmodule.models import Artifact, Character, Player
+from app.sqlmodule.models import Artifact, Character, CharacterListEntry, Player
 from tests.sqlmodule.conftest import (
     MAGE,
     add_artifact,
@@ -118,10 +119,12 @@ def test_grant_artifacts_and_items(session: Session, player: Player) -> None:
         admin_grant_artifact(session, player.id, 3, count=21)
     with pytest.raises(NotFoundError):
         admin_grant_artifact(session, player.id, 99)
-    admin_grant_item(session, player.id, 9, count=20)  # 2 x 2
+    # przedmiot 9 to kwadrat 2 x 2; siatka mieści ich `squares`
+    squares = (config.INVENTORY_WIDTH // 2) * (config.INVENTORY_HEIGHT // 2)
+    admin_grant_item(session, player.id, 9, count=squares - 1)
     with pytest.raises(InvalidPlacementError):
-        admin_grant_item(session, player.id, 9, count=5)  # mieszczą się tylko 4
-    assert len(get_inventory(session, player.id)) == 20
+        admin_grant_item(session, player.id, 9, count=2)  # mieści się tylko 1
+    assert len(get_inventory(session, player.id)) == squares - 1
     assert admin_get_player_dump(session, player.id).audit.ok
     admin_clear_inventory(session, player.id)
     assert get_inventory(session, player.id) == []
@@ -226,8 +229,17 @@ def test_reset_player(session: Session, player: Player) -> None:
             .select_from(Character)
             .where(Character.player_id == player.id)
         ).one()
-        == 2
+        == 4  # 2 kandydatów w karczmie + Mag i Tank startowi w drużynie
     )
+    active = session.exec(
+        select(Character.class_id)
+        .join(CharacterListEntry)
+        .where(
+            Character.player_id == player.id,
+            CharacterListEntry.list_type == "active",
+        )
+    ).all()
+    assert sorted(active) == [1, 4]  # Tank, Mag
     assert (
         session.exec(
             select(func.count())

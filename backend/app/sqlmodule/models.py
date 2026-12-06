@@ -24,6 +24,9 @@ from sqlalchemy import CheckConstraint, DateTime, Index, Text, UniqueConstraint
 from sqlmodel import Field, Relationship, SQLModel
 
 __all__ = [
+    "PlayerNotice",
+    "ArenaMatch",
+    "ArenaQueueEntry",
     "Artifact",
     "ArtifactDefinition",
     "CemeteryEntry",
@@ -223,6 +226,7 @@ class Character(SQLModel, table=True):
         CheckConstraint("mana IS NULL OR mana >= 0", name="ck_character_mana"),
         CheckConstraint("weapon_level >= 1", name="ck_character_weapon_level"),
         CheckConstraint("armor_level >= 1", name="ck_character_armor_level"),
+        CheckConstraint("avatar >= 1", name="ck_character_avatar"),
     )
 
     id: int | None = Field(default=None, primary_key=True)
@@ -250,6 +254,9 @@ class Character(SQLModel, table=True):
     )  # NULL = wolne miejsce na artefakt
     weapon_level: int = 1  # maksimum w config.py
     armor_level: int = 1  # maksimum w config.py
+    # numer awatara w klasie (1..AVATARS_PER_CLASS), różny od awatarów innych
+    # żyjących postaci tej samej klasy u gracza (pick_avatar)
+    avatar: int = 1
 
     player: Player | None = Relationship(back_populates="characters")
     character_class: CharacterClass | None = Relationship(back_populates="characters")
@@ -302,6 +309,7 @@ class CharacterListEntry(SQLModel, table=True):
         ),
         CheckConstraint(_in_check("list_type", ListType), name="ck_list_entry_type"),
         CheckConstraint("position >= 1", name="ck_list_entry_position"),
+        CheckConstraint("deposit >= 0", name="ck_list_entry_deposit"),
     )
 
     character_id: int = Field(
@@ -311,6 +319,9 @@ class CharacterListEntry(SQLModel, table=True):
     player_id: int = Field(foreign_key="player.id", nullable=False, ondelete="CASCADE")
     list_type: ListType = Field(sa_type=Text)
     position: int  # dla expedition 1-4 (pilnuje kod)
+    # złoto zapłacone za pobyt w lecznicy / psychiatryku; wraca do gracza,
+    # gdy postać opuszcza budynek (place_on_list)
+    deposit: int = 0
 
     character: Character | None = Relationship(back_populates="list_entry")
     player: Player | None = Relationship(back_populates="list_entries")
@@ -367,7 +378,17 @@ class InventoryItem(SQLModel, table=True):
 
 
 class Artifact(SQLModel, table=True):
-    """Artefakt posiadany przez gracza (2.8)."""
+    """Artefakt posiadany przez gracza (2.8).
+
+    x, y: pole w siatce ekwipunku, które artefakt zajmuje (1 komórka), albo
+    oba None, gdy artefakt nie leży w ekwipunku (np. jest założony).
+    """
+
+    __table_args__ = (
+        CheckConstraint("(x IS NULL) = (y IS NULL)", name="ck_artifact_xy_together"),
+        CheckConstraint("x IS NULL OR x >= 0", name="ck_artifact_x"),
+        CheckConstraint("y IS NULL OR y >= 0", name="ck_artifact_y"),
+    )
 
     id: int | None = Field(default=None, primary_key=True)
     player_id: int = Field(
@@ -376,6 +397,8 @@ class Artifact(SQLModel, table=True):
     definition_id: int = Field(
         foreign_key="artifact_definition.id", nullable=False, ondelete="RESTRICT"
     )
+    x: int | None = None
+    y: int | None = None
 
     player: Player | None = Relationship(back_populates="artifacts")
     definition: ArtifactDefinition | None = Relationship()
@@ -405,11 +428,11 @@ class ExpeditionState(SQLModel, table=True):
     rewarded_fights: str = Field(default="[]", sa_type=Text)  # JSON: lista fight_id
     started_at: datetime = Field(
         default_factory=_utc_now,
-        sa_type=DateTime(timezone=True),  # type: ignore[call-overload]
+        sa_type=DateTime(timezone=True),
     )
     updated_at: datetime = Field(
         default_factory=_utc_now,
-        sa_type=DateTime(timezone=True),  # type: ignore[call-overload]
+        sa_type=DateTime(timezone=True),
     )
 
 
@@ -442,3 +465,72 @@ class PlayerStats(SQLModel, table=True):
     best_expedition_level: int = 0
     fights_won: int = 0
     total_gold_earned: int = 0
+
+
+# --- arena (NOWE): walki gracz kontra gracz ----------------------------------------
+
+
+class ArenaQueueEntry(SQLModel, table=True):
+    """Gracz czekający na przeciwnika na arenie (kolejka, kto pierwszy)."""
+
+    __tablename__ = "arena_queue"
+
+    player_id: int = Field(
+        foreign_key="player.id", primary_key=True, ondelete="CASCADE"
+    )
+    joined_at: datetime = Field(
+        default_factory=_utc_now,
+        sa_type=DateTime(timezone=True),
+    )
+    # ostatnie odpytanie kolejki: gracz, który zamknął stronę, wypada z niej
+    seen_at: datetime = Field(
+        default_factory=_utc_now,
+        sa_type=DateTime(timezone=True),
+    )
+
+
+class ArenaMatch(SQLModel, table=True):
+    """Walka na arenie dwóch graczy. Stan liczy wyłącznie serwer; version
+    rośnie przy każdej zmianie (klienci porównują ją ze swoją)."""
+
+    __tablename__ = "arena_match"
+    __table_args__ = (
+        CheckConstraint("version >= 1", name="ck_arena_match_version"),
+        CheckConstraint(
+            "status IN ('active', 'finished')", name="ck_arena_match_status"
+        ),
+    )
+
+    id: int | None = Field(default=None, primary_key=True)
+    player1_id: int = Field(foreign_key="player.id", ondelete="CASCADE")
+    player2_id: int = Field(foreign_key="player.id", ondelete="CASCADE")
+    status: str = "active"
+    winner_id: int | None = None
+    end_reason: str | None = None  # knockout | timeout
+    version: int = 1
+    state: str = Field(default="{}", sa_type=Text)  # JSON stanu walki
+    turn_started_at: datetime = Field(
+        default_factory=_utc_now,
+        sa_type=DateTime(timezone=True),
+    )
+    created_at: datetime = Field(
+        default_factory=_utc_now,
+        sa_type=DateTime(timezone=True),
+    )
+
+
+class PlayerNotice(SQLModel, table=True):
+    """Powiadomienie dla gracza do pokazania w grze (np. nowi bohaterowie
+    po śmierci całej drużyny). Usuwane, gdy gracz je zamknie."""
+
+    __tablename__ = "player_notice"
+
+    id: int | None = Field(default=None, primary_key=True)
+    player_id: int = Field(foreign_key="player.id", ondelete="CASCADE", index=True)
+    kind: str  # np. "new_heroes"
+    title: str = Field(sa_type=Text)
+    text: str = Field(sa_type=Text)
+    created_at: datetime = Field(
+        default_factory=_utc_now,
+        sa_type=DateTime(timezone=True),
+    )

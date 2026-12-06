@@ -59,3 +59,11 @@ class NoActiveExpeditionError(GameError):
 
 class DuplicateRequestError(GameError):
     """Powtórzone żądanie (np. nagrody za tę samą walkę)."""
+
+
+class GameValidationError(GameError, ValueError):
+    """Niepoprawny argument (zakres, format, nieznana wartość).
+
+    Dziedziczy po ValueError, żeby kod łapiący ValueError nadal działał,
+    ale endpointy zamieniają na 422 tylko ten typ, a nie każdy ValueError.
+    """

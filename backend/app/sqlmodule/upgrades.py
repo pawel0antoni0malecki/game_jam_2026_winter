@@ -3,7 +3,8 @@
 from sqlmodel import Session
 
 from app.sqlmodule import config
-from app.sqlmodule.exceptions import MaxUpgradeLevelError
+from app.sqlmodule.characters import top_up_recruitment
+from app.sqlmodule.exceptions import GameValidationError, MaxUpgradeLevelError
 from app.sqlmodule.helpers import (
     forbid_active_expedition,
     get_character,
@@ -32,7 +33,7 @@ BUILDINGS: dict[str, tuple[str, int, dict[int, int]]] = {
 
 def building_field(building: str) -> tuple[str, int, dict[int, int]]:
     if building not in BUILDINGS:
-        raise ValueError(
+        raise GameValidationError(
             f"Nieznany budynek {building!r}: tavern, infirmary, psychiatric"
         )
     return BUILDINGS[building]
@@ -44,7 +45,7 @@ def upgrade_character_gear(
 ) -> Character:
     """Podnosi poziom broni ("weapon") lub pancerza ("armor") o 1 (3.7)."""
     if part not in GEAR_FIELDS:
-        raise ValueError("part musi być 'weapon' albo 'armor'")
+        raise GameValidationError("part musi być 'weapon' albo 'armor'")
     player = get_player(session, player_id, lock=True)
     forbid_active_expedition(session, player_id)
     character = get_character(session, player_id, character_id)
@@ -68,4 +69,7 @@ def upgrade_building(session: Session, player_id: int, building: str) -> Player:
         raise MaxUpgradeLevelError(f"Maksimum dla {building} to {maximum}")
     spend_gold(player, costs[value])
     setattr(player, field, value + 1)
+    if building == "tavern":
+        # większa karczma: nowi kandydaci od razu na wolnych miejscach
+        top_up_recruitment(session, player)
     return player

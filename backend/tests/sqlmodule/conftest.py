@@ -25,6 +25,7 @@ from app.sqlmodule.models import (
     Player,
 )
 from app.sqlmodule.players import create_player_profile
+from tests.utils.game import without_start_characters
 from tests.utils.utils import random_email
 
 TANK = 1
@@ -62,6 +63,8 @@ def make_player(
     player = create_player_profile(
         session, new_user(session), nick, 1, rng=random.Random(7)
     )
+    assert player.id is not None
+    without_start_characters(session, player.id)  # testy liczą od pustej drużyny
     if gold is not None:
         player.gold = gold
         session.commit()

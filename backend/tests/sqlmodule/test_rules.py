@@ -90,8 +90,11 @@ def test_near_death_and_heal_cost() -> None:
     assert is_near_death(20, 100)
     assert is_near_death(100, 20)
     assert not is_near_death(21, 21)
-    assert heal_cost(10, 10) == 130
+    assert heal_cost(10, 10) == 500 + 800
     assert heal_cost(0, 0) == 0
+    # stałe ceny, niezależnie od tego, ile brakuje
+    assert heal_cost(1, 0) == heal_cost(99, 0) == 500
+    assert heal_cost(0, 1) == heal_cost(0, 99) == 800
 
 
 def test_rotated_shape() -> None:
@@ -116,9 +119,10 @@ def test_rotation_is_consistent_for_every_item(
 
 
 def test_placement_in_grid_and_collisions() -> None:
-    assert placement_fits([(0, 0), (11, 7)], set())
-    assert not placement_fits([(12, 0)], set())
-    assert not placement_fits([(0, 8)], set())
+    w, h = config.INVENTORY_WIDTH, config.INVENTORY_HEIGHT
+    assert placement_fits([(0, 0), (w - 1, h - 1)], set())
+    assert not placement_fits([(w, 0)], set())
+    assert not placement_fits([(0, h)], set())
     assert not placement_fits([(-1, 0)], set())
     assert not placement_fits([(3, 3)], {(3, 3)})
     assert placement_cells(((0, 0), (1, 0)), 5, 2, 1) == [(5, 2), (5, 3)]

@@ -95,14 +95,15 @@ def test_fight_rewards(session: Session, player: Player) -> None:
     home = add_character(session, player, "active")
     start_expedition(session, player.id)
     result = apply_fight_rewards(session, player.id, "room-1", gold=100, xp=500)
-    assert (result.gold, result.xp, result.died) == (100, 500, [])
-    assert (player.gold, player.xp) == (1100, 500)
+    # złoto razy config.FIGHT_GOLD_MULT (3)
+    assert (result.gold, result.xp, result.died) == (300, 500, [])
+    assert (player.gold, player.xp) == (1300, 500)
     assert (a.xp, b.xp, home.xp) == (500, 500, 0)
     with pytest.raises(DuplicateRequestError):
         apply_fight_rewards(session, player.id, "room-1", gold=100, xp=500)
-    assert player.gold == 1100
+    assert player.gold == 1300
     stats = get_player_stats(session, player.id)
-    assert (stats.fights_won, stats.total_gold_earned) == (1, 100)
+    assert (stats.fights_won, stats.total_gold_earned) == (1, 300)
     assert get_expedition_state(session, player.id).rewarded_fights == ["room-1"]
 
 
@@ -134,7 +135,7 @@ def test_fight_reward_artifacts(session: Session, player: Player) -> None:
     reader_name = reader.name
     start_expedition(session, player.id)
     result = apply_fight_rewards(session, player.id, "f1", gold=100, xp=101)
-    assert result.gold == 110
+    assert result.gold == 330  # 100 * 3 * 1,1
     assert lucky.xp == 101
     assert scholar.xp == 112  # 111.1 w górę
     assert result.died == [reader_name]  # psychika 5 - 5 = 0

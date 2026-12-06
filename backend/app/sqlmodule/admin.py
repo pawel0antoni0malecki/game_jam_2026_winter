@@ -13,13 +13,21 @@ from functools import wraps
 from typing import Any
 
 from sqlalchemy import delete, func, or_
-from sqlmodel import Session, col, select
+from sqlmodel import Session, SQLModel, col, select
 
 from app.sqlmodule import config, static_data
 from app.sqlmodule import helpers as h
 from app.sqlmodule.audit import audit_all_players, audit_player
-from app.sqlmodule.characters import new_character, refill_recruitment
-from app.sqlmodule.exceptions import InvalidPlacementError, NotFoundError
+from app.sqlmodule.characters import (
+    give_start_characters,
+    new_character,
+    refill_recruitment,
+)
+from app.sqlmodule.exceptions import (
+    GameValidationError,
+    InvalidPlacementError,
+    NotFoundError,
+)
 from app.sqlmodule.expedition import close_expedition, state_data
 from app.sqlmodule.inventory import fits
 from app.sqlmodule.leaderboard import get_player_stats
@@ -35,6 +43,7 @@ from app.sqlmodule.models import (
     Player,
     PlayerStats,
 )
+from app.sqlmodule.players import give_birth_month_artifact, user_birth_date
 from app.sqlmodule.queries import seed_static_data
 from app.sqlmodule.reads import (
     character_details,
@@ -58,17 +67,17 @@ logger = logging.getLogger("app.sqlmodule.admin")
 def logged[**P, R](fn: Callable[P, R]) -> Callable[P, R]:
     """Zapisuje do logu nazwę funkcji, argumenty i wynik albo błąd."""
 
+    name = getattr(fn, "__name__", "admin")
+
     @wraps(fn)
     def wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
         shown = {k: v for k, v in kwargs.items() if k != "rng"}
         try:
             result = fn(*args, **kwargs)
         except Exception as exc:
-            logger.warning(
-                "admin %s %s %s -> błąd %r", fn.__name__, args[1:], shown, exc
-            )
+            logger.warning("admin %s %s %s -> błąd %r", name, args[1:], shown, exc)
             raise
-        logger.info("admin %s %s %s -> %r", fn.__name__, args[1:], shown, result)
+        logger.info("admin %s %s %s -> %r", name, args[1:], shown, result)
         return result
 
     return wrapper
@@ -95,7 +104,9 @@ def _character(session: Session, character_id: int) -> Character:
 
 def _check_count(count: int) -> None:
     if not 1 <= count <= config.ADMIN_MAX_GRANT_COUNT:
-        raise ValueError(f"count musi być od 1 do {config.ADMIN_MAX_GRANT_COUNT}")
+        raise GameValidationError(
+            f"count musi być od 1 do {config.ADMIN_MAX_GRANT_COUNT}"
+        )
 
 
 # --- wgląd (tylko odczyt) ---------------------------------------------------------
@@ -107,9 +118,11 @@ def admin_list_players(
 ) -> list[PlayerListEntry]:
     """Lista graczy; szuka po fragmencie nicku lub e-maila (bez wielkości liter)."""
     if not 1 <= limit <= config.ADMIN_LIST_MAX_LIMIT:
-        raise ValueError(f"limit musi być od 1 do {config.ADMIN_LIST_MAX_LIMIT}")
+        raise GameValidationError(
+            f"limit musi być od 1 do {config.ADMIN_LIST_MAX_LIMIT}"
+        )
     if offset < 0:
-        raise ValueError("offset nie może być ujemny")
+        raise GameValidationError("offset nie może być ujemny")
     users = h.USER_TABLE
     statement = (
         select(Player, users.c.email, ExpeditionState.player_id)
@@ -136,7 +149,7 @@ def admin_list_players(
             gold=player.gold,
             expedition_active=expedition_player is not None,
         )
-        for player, email, expedition_player in session.execute(statement).all()
+        for player, email, expedition_player in session.exec(statement).all()
     ]
 
 
@@ -234,10 +247,16 @@ def admin_audit_all(session: Session) -> dict[int, AuditReport]:
 def admin_grant_gold(session: Session, player_id: int, amount: int) -> AdminResult:
     """Dodaje (dodatnie) lub odejmuje (ujemne) złoto; wynik nie może być ujemny."""
     if abs(amount) > config.ADMIN_MAX_GOLD_CHANGE:
-        raise ValueError(f"Zmiana złota najwyżej {config.ADMIN_MAX_GOLD_CHANGE}")
+        raise GameValidationError(
+            f"Zmiana złota najwyżej {config.ADMIN_MAX_GOLD_CHANGE}"
+        )
     player = h.get_player(session, player_id, lock=True)
     if player.gold + amount < 0:
-        raise ValueError(f"Gracz ma {player.gold} złota; wynik byłby ujemny")
+        raise GameValidationError(f"Gracz ma {player.gold} złota; wynik byłby ujemny")
+    if player.gold + amount > config.MAX_DB_INT:
+        raise GameValidationError(
+            f"Złoto gracza nie może przekroczyć {config.MAX_DB_INT}"
+        )
     player.gold += amount
     session.flush()
     return _result(session, player_id, "Zmieniono złoto", player.gold)
@@ -250,7 +269,7 @@ def admin_set_player_progress(
 ) -> AdminResult:
     """Ustawia poziom i xp gracza bez nagród za poziomy."""
     if level < 1 or xp < 0:
-        raise ValueError("level musi być >= 1, xp >= 0")
+        raise GameValidationError("level musi być >= 1, xp >= 0")
     player = h.get_player(session, player_id, lock=True)
     player.level, player.xp = level, xp
     session.flush()
@@ -267,12 +286,12 @@ def admin_set_building_level(
     """Ustawia poziom karczmy albo pojemność lecznicy lub psychiatryka (1-3)."""
     field, maximum, _ = building_field(building)
     if not 1 <= level <= maximum:
-        raise ValueError(f"Poziom musi być od 1 do {maximum}")
+        raise GameValidationError(f"Poziom musi być od 1 do {maximum}")
     player = h.get_player(session, player_id, lock=True)
     if building in ("infirmary", "psychiatric"):
         on_list = h.count_on_list(session, player_id, building)
         if level < on_list:
-            raise ValueError(f"Na liście {building} jest {on_list} postaci")
+            raise GameValidationError(f"Na liście {building} jest {on_list} postaci")
     setattr(player, field, level)
     session.flush()
     return _result(session, player_id, f"Ustawiono {building}", level)
@@ -354,7 +373,7 @@ def admin_delete_artifact(session: Session, artifact_id: int) -> AdminResult:
 def admin_clear_inventory(session: Session, player_id: int) -> AdminResult:
     """Usuwa wszystkie przedmioty z ekwipunku gracza."""
     h.get_player(session, player_id, lock=True)
-    deleted = session.execute(
+    deleted = session.exec(
         delete(InventoryItem).where(col(InventoryItem.player_id) == player_id)
     ).rowcount
     session.expire_all()
@@ -406,9 +425,9 @@ def admin_set_character(
     }
     for field, (value, low, high) in ranges.items():
         if value is not None and not low <= value <= high:
-            raise ValueError(f"{field} musi być w zakresie {low}-{high}")
+            raise GameValidationError(f"{field} musi być w zakresie {low}-{high}")
     if mana is not None and not h.is_mage(character.class_id):
-        raise ValueError("Manę można ustawić tylko magowi")
+        raise GameValidationError("Manę można ustawić tylko magowi")
     for field, (value, _, _) in ranges.items():
         if value is not None:
             setattr(character, field, value)
@@ -486,7 +505,7 @@ def admin_close_expedition(
 ) -> AdminResult:
     """Zamyka wyprawę: "failure" (normalna porażka) albo "discard" (tylko usuń stan)."""
     if mode not in ("failure", "discard"):
-        raise ValueError("mode musi być 'failure' albo 'discard'")
+        raise GameValidationError("mode musi być 'failure' albo 'discard'")
     h.get_player(session, player_id, lock=True)
     expedition = h.require_active_expedition(session, player_id)
     if mode == "failure":
@@ -502,7 +521,7 @@ def admin_close_expedition(
 
 def _require_confirm(confirm: bool) -> None:
     if confirm is not True:
-        raise ValueError("Operacja niszcząca wymaga confirm = true")
+        raise GameValidationError("Operacja niszcząca wymaga confirm = true")
 
 
 @logged
@@ -510,11 +529,12 @@ def _require_confirm(confirm: bool) -> None:
 def admin_reset_player(
     session: Session, player_id: int, confirm: bool, rng: random.Random | None = None
 ) -> AdminResult:
-    """Przywraca profil do stanu początkowego (konto, nick i awatar zostają)."""
+    """Przywraca profil do stanu początkowego (konto, nick i awatar zostają),
+    razem z bohaterami startowymi i artefaktem miesiąca urodzenia."""
     _require_confirm(confirm)
     player = h.get_player(session, player_id, lock=True)
     for model in (Character, Artifact, InventoryItem, CemeteryEntry, ExpeditionState):
-        session.execute(delete(model).where(col(model.player_id) == player_id))  # type: ignore[attr-defined]
+        session.exec(delete(model).where(col(model.player_id) == player_id))
     session.expire_all()
     player = h.get_player(session, player_id)
     player.level, player.xp, player.gold = 1, 0, config.START_GOLD
@@ -525,7 +545,11 @@ def admin_reset_player(
         session.flush()
     session.add(PlayerStats(player_id=player_id))
     session.flush()
+    give_start_characters(session, player, rng)
     refill_recruitment(session, player, rng)
+    give_birth_month_artifact(
+        session, player_id, user_birth_date(session, player.user_id)
+    )
     return _result(session, player_id, "Zresetowano gracza", player_id)
 
 
@@ -537,12 +561,12 @@ def admin_delete_player_profile(
     """Usuwa profil gry i wszystkie dane gracza (konto użytkownika zostaje)."""
     _require_confirm(confirm)
     h.get_player(session, player_id, lock=True)
-    session.execute(delete(Player).where(col(Player.id) == player_id))
+    session.exec(delete(Player).where(col(Player.id) == player_id))
     session.expire_all()
     return AdminResult(message="Usunięto profil gracza", value=player_id)
 
 
-GAME_TABLES_FOR_RESET: tuple[type, ...] = (
+GAME_TABLES_FOR_RESET: tuple[type[SQLModel], ...] = (
     Player,
     PlayerStats,
     ExpeditionState,
@@ -560,12 +584,16 @@ GAME_TABLES_FOR_RESET: tuple[type, ...] = (
 def admin_reset_all_game_data(session: Session, confirm_phrase: str) -> AdminResult:
     """Usuwa wszystkie profile i dane gry (konta i dane stałe zostają)."""
     if confirm_phrase != config.ADMIN_RESET_ALL_PHRASE:
-        raise ValueError(f"Wpisz dokładnie frazę {config.ADMIN_RESET_ALL_PHRASE!r}")
+        raise GameValidationError(
+            f"Wpisz dokładnie frazę {config.ADMIN_RESET_ALL_PHRASE!r}"
+        )
     counts = {
-        model.__tablename__: session.exec(select(func.count()).select_from(model)).one()  # type: ignore[attr-defined]
+        str(model.__tablename__): session.exec(
+            select(func.count()).select_from(model)
+        ).one()
         for model in GAME_TABLES_FOR_RESET
     }
-    session.execute(delete(Player))
+    session.exec(delete(Player))
     session.expire_all()
     return AdminResult(message="Usunięto dane gry wszystkich graczy", value=counts)
 

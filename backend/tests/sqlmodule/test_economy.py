@@ -6,6 +6,7 @@ import pytest
 from sqlmodel import Session
 
 from app.sqlmodule import (
+    config,
     heal_character,
     reroll_recruitment,
     start_expedition,
@@ -68,15 +69,16 @@ def test_upgrade_building_without_gold(session: Session, player: Player) -> None
     assert player.tavern_level == 1
 
 
-def test_heal_character_costs(session: Session, player: Player) -> None:
+def test_heal_character_costs(session: Session, rich_player: Player) -> None:
+    player = rich_player
     hero = add_character(session, player, health=50, psyche=80)
     result = heal_character(session, player.id, hero.id, "health")
-    assert result.cost == 250
+    assert result.cost == 500
     assert (hero.health, hero.psyche) == (100, 80)
     result = heal_character(session, player.id, hero.id)
-    assert result.cost == 160
+    assert result.cost == 800
     assert hero.psyche == 100
-    assert player.gold == 1000 - 250 - 160
+    assert player.gold == 1_000_000 - 500 - 800
     with pytest.raises(InvalidMoveError):
         heal_character(session, player.id, hero.id)
     with pytest.raises(ValueError):
@@ -84,7 +86,7 @@ def test_heal_character_costs(session: Session, player: Player) -> None:
 
 
 def test_heal_without_gold(session: Session, player: Player) -> None:
-    hero = add_character(session, player, health=1, psyche=1)  # 495 + 792
+    hero = add_character(session, player, health=1, psyche=1)  # 500 + 800
     with pytest.raises(InsufficientGoldError):
         heal_character(session, player.id, hero.id)
     assert (hero.health, hero.psyche, player.gold) == (1, 1, 1000)
@@ -119,3 +121,34 @@ def test_town_actions_forbidden_during_expedition(
         with pytest.raises(ExpeditionActiveError):
             call()
     assert rich_player.gold == 1_000_000
+
+
+def test_tavern_upgrade_adds_candidates_keeping_current(session: Session) -> None:
+    """Rozbudowa karczmy: obecni kandydaci zostają, dochodzą nowi do limitu."""
+    from app.sqlmodule import upgrade_building
+    from tests.sqlmodule.conftest import make_player, recruitment_ids
+
+    player = make_player(session, gold=100_000)
+    before = recruitment_ids(session, player)
+    assert len(before) == config.TAVERN_LIMITS[1]
+
+    upgrade_building(session, player.id, "tavern")
+    after = recruitment_ids(session, player)
+    assert set(before) <= set(after)
+    assert len(after) == config.TAVERN_LIMITS[2]
+
+    upgrade_building(session, player.id, "tavern")
+    assert len(recruitment_ids(session, player)) == config.TAVERN_LIMITS[3]
+    assert player.gold == 100_000 - sum(config.TAVERN_UPGRADE_COSTS.values())
+
+
+def test_tavern_upgrade_after_recruiting_fills_all_free(session: Session) -> None:
+    """Po werbunku karczma ma wolne miejsce: rozbudowa dopełnia do nowego limitu."""
+    from app.sqlmodule import recruit_character, upgrade_building
+    from tests.sqlmodule.conftest import make_player, recruitment_ids
+
+    player = make_player(session, gold=100_000)
+    recruit_character(session, player.id, recruitment_ids(session, player)[0])
+    assert len(recruitment_ids(session, player)) == 1
+    upgrade_building(session, player.id, "tavern")
+    assert len(recruitment_ids(session, player)) == config.TAVERN_LIMITS[2]

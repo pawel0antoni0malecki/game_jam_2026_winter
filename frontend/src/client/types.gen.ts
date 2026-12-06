@@ -5,6 +5,674 @@ export type ClientOptions = {
 };
 
 /**
+ * ActiveExpeditionPublic
+ */
+export type ActiveExpeditionPublic = {
+    /**
+     * Player Id
+     */
+    player_id: number;
+    /**
+     * Nick
+     */
+    nick: string;
+    /**
+     * Level
+     */
+    level: number;
+    /**
+     * Started At
+     */
+    started_at: string;
+    /**
+     * Updated At
+     */
+    updated_at: string;
+    /**
+     * Minutes Since Update
+     */
+    minutes_since_update: number;
+};
+
+/**
+ * AdminCharacterCreate
+ */
+export type AdminCharacterCreate = {
+    /**
+     * List Type
+     */
+    list_type: 'active' | 'recruitment' | 'infirmary' | 'psychiatric' | 'expedition';
+    /**
+     * Class Id
+     */
+    class_id?: number | null;
+    /**
+     * Name
+     */
+    name?: string | null;
+};
+
+/**
+ * AdminCharacterUpdate
+ */
+export type AdminCharacterUpdate = {
+    /**
+     * Level
+     */
+    level?: number | null;
+    /**
+     * Xp
+     */
+    xp?: number | null;
+    /**
+     * Health
+     */
+    health?: number | null;
+    /**
+     * Psyche
+     */
+    psyche?: number | null;
+    /**
+     * Mana
+     */
+    mana?: number | null;
+    /**
+     * Weapon Level
+     */
+    weapon_level?: number | null;
+    /**
+     * Armor Level
+     */
+    armor_level?: number | null;
+};
+
+/**
+ * AdminMoveRequest
+ */
+export type AdminMoveRequest = {
+    /**
+     * Target List
+     */
+    target_list: 'active' | 'recruitment' | 'infirmary' | 'psychiatric' | 'expedition';
+    /**
+     * Position
+     */
+    position?: number | null;
+};
+
+/**
+ * AdminPlayerListEntry
+ */
+export type AdminPlayerListEntry = {
+    /**
+     * Player Id
+     */
+    player_id: number;
+    /**
+     * User Id
+     */
+    user_id: string;
+    /**
+     * Email
+     */
+    email: string;
+    /**
+     * Nick
+     */
+    nick: string;
+    /**
+     * Level
+     */
+    level: number;
+    /**
+     * Gold
+     */
+    gold: number;
+    /**
+     * Expedition Active
+     */
+    expedition_active: boolean;
+};
+
+/**
+ * AdminPlayerPublic
+ */
+export type AdminPlayerPublic = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Nick
+     */
+    nick: string;
+    /**
+     * Avatar
+     */
+    avatar: number;
+    /**
+     * Level
+     */
+    level: number;
+    /**
+     * Xp
+     */
+    xp: number;
+    /**
+     * Gold
+     */
+    gold: number;
+    /**
+     * Infirmary Capacity
+     */
+    infirmary_capacity: number;
+    /**
+     * Psychiatric Capacity
+     */
+    psychiatric_capacity: number;
+    /**
+     * Tavern Level
+     */
+    tavern_level: number;
+    /**
+     * User Id
+     */
+    user_id: string;
+};
+
+/**
+ * AdminResultPublic
+ */
+export type AdminResultPublic = {
+    /**
+     * Message
+     */
+    message: string;
+    /**
+     * Value
+     */
+    value?: unknown;
+    /**
+     * Audit Issues
+     */
+    audit_issues: Array<AuditIssuePublic>;
+    /**
+     * Expedition Active
+     */
+    expedition_active: boolean;
+};
+
+/**
+ * AllListsPublic
+ */
+export type AllListsPublic = {
+    /**
+     * Active
+     */
+    active: Array<CharacterPublic>;
+    /**
+     * Recruitment
+     */
+    recruitment: Array<CharacterPublic>;
+    /**
+     * Infirmary
+     */
+    infirmary: Array<CharacterPublic>;
+    /**
+     * Psychiatric
+     */
+    psychiatric: Array<CharacterPublic>;
+    /**
+     * Expedition
+     */
+    expedition: Array<CharacterPublic>;
+    /**
+     * Cemetery
+     */
+    cemetery: Array<string>;
+    /**
+     * Artifacts
+     */
+    artifacts: Array<ArtifactInfoPublic>;
+    /**
+     * Expedition Active
+     */
+    expedition_active: boolean;
+};
+
+/**
+ * ArenaActionRequest
+ */
+export type ArenaActionRequest = {
+    /**
+     * Unit
+     */
+    unit: string;
+    /**
+     * Skill Id
+     */
+    skill_id: number;
+    /**
+     * Target
+     */
+    target?: string | null;
+};
+
+/**
+ * ArenaHitPublic
+ */
+export type ArenaHitPublic = {
+    /**
+     * Uid
+     */
+    uid: string;
+    /**
+     * Damage
+     */
+    damage?: number | null;
+    /**
+     * Healed
+     */
+    healed?: number | null;
+    /**
+     * Lifesteal
+     */
+    lifesteal?: number | null;
+    /**
+     * Missed
+     */
+    missed?: boolean;
+    /**
+     * Stunned
+     */
+    stunned?: boolean;
+    /**
+     * Knocked Out
+     */
+    knocked_out?: boolean;
+};
+
+/**
+ * ArenaLogPublic
+ *
+ * Jedna akcja: kto (actor) czym (skill) i komu ile zadał / wyleczył.
+ */
+export type ArenaLogPublic = {
+    /**
+     * Seq
+     */
+    seq: number;
+    /**
+     * Round
+     */
+    round: number;
+    /**
+     * Type
+     */
+    type: 'action' | 'dot' | 'timeout';
+    /**
+     * Player
+     */
+    player?: number | null;
+    /**
+     * Actor
+     */
+    actor?: string | null;
+    /**
+     * Skill Id
+     */
+    skill_id?: number | null;
+    /**
+     * Skill
+     */
+    skill?: string | null;
+    /**
+     * Targets
+     */
+    targets?: Array<ArenaHitPublic>;
+};
+
+/**
+ * ArenaMatchPublic
+ */
+export type ArenaMatchPublic = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Version
+     */
+    version: number;
+    /**
+     * Status
+     */
+    status: 'active' | 'finished';
+    /**
+     * Winner Id
+     */
+    winner_id: number | null;
+    /**
+     * End Reason
+     */
+    end_reason: 'knockout' | 'timeout' | null;
+    /**
+     * Round
+     */
+    round: number;
+    /**
+     * Turn
+     */
+    turn: number;
+    /**
+     * Seconds Left
+     */
+    seconds_left: number;
+    /**
+     * Turn Seconds
+     */
+    turn_seconds: number;
+    you: ArenaPlayerPublic;
+    opponent: ArenaPlayerPublic;
+    /**
+     * Units
+     */
+    units: Array<ArenaUnitPublic>;
+    /**
+     * Log
+     */
+    log: Array<ArenaLogPublic>;
+    /**
+     * Rewards
+     */
+    rewards: {
+        [key: string]: number;
+    };
+};
+
+/**
+ * ArenaPlayerPublic
+ */
+export type ArenaPlayerPublic = {
+    /**
+     * Player Id
+     */
+    player_id: number;
+    /**
+     * Nick
+     */
+    nick: string;
+    /**
+     * Avatar
+     */
+    avatar: number;
+};
+
+/**
+ * ArenaSkillPublic
+ */
+export type ArenaSkillPublic = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Description
+     */
+    description: string;
+    /**
+     * Target
+     */
+    target: string;
+    /**
+     * Power
+     */
+    power: number;
+    /**
+     * Duration
+     */
+    duration: number;
+    /**
+     * Cooldown
+     */
+    cooldown: number;
+    /**
+     * Effects
+     */
+    effects: string;
+};
+
+/**
+ * ArenaStatusPublic
+ */
+export type ArenaStatusPublic = {
+    /**
+     * Status
+     */
+    status: 'idle' | 'waiting' | 'matched';
+    /**
+     * Match Id
+     */
+    match_id?: number | null;
+};
+
+/**
+ * ArenaUnitPublic
+ */
+export type ArenaUnitPublic = {
+    /**
+     * Uid
+     */
+    uid: string;
+    /**
+     * Owner
+     */
+    owner: number;
+    /**
+     * Character Id
+     */
+    character_id: number;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Class Id
+     */
+    class_id: number;
+    /**
+     * Class Name
+     */
+    class_name: string;
+    /**
+     * Avatar
+     */
+    avatar: number;
+    /**
+     * Level
+     */
+    level: number;
+    /**
+     * Health
+     */
+    health: number;
+    /**
+     * Psyche
+     */
+    psyche: number;
+    /**
+     * Mana
+     */
+    mana: number | null;
+    /**
+     * Armor
+     */
+    armor: number;
+    /**
+     * Acted
+     */
+    acted: boolean;
+    /**
+     * Stunned
+     */
+    stunned: number;
+    /**
+     * Taunt
+     */
+    taunt: number;
+    /**
+     * Cooldowns
+     */
+    cooldowns: {
+        [key: string]: number;
+    };
+    /**
+     * Skills
+     */
+    skills: Array<ArenaSkillPublic>;
+};
+
+/**
+ * ArenaVersionPublic
+ *
+ * Lekka odpowiedź co 0,5 s: klient porównuje version ze swoją.
+ */
+export type ArenaVersionPublic = {
+    /**
+     * Match Id
+     */
+    match_id: number;
+    /**
+     * Version
+     */
+    version: number;
+    /**
+     * Status
+     */
+    status: 'active' | 'finished';
+    /**
+     * Turn
+     */
+    turn: number;
+    /**
+     * Seconds Left
+     */
+    seconds_left: number;
+};
+
+/**
+ * ArtifactDefinitionPublic
+ */
+export type ArtifactDefinitionPublic = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Description
+     */
+    description: string;
+    /**
+     * Effects
+     */
+    effects: string;
+};
+
+/**
+ * ArtifactInfoPublic
+ */
+export type ArtifactInfoPublic = {
+    artifact: ArtifactPublic;
+    definition: ArtifactDefinitionPublic;
+    /**
+     * Character Id
+     */
+    character_id: number | null;
+};
+
+/**
+ * ArtifactPositionRequest
+ *
+ * Pole ekwipunku dla artefaktu (zajmuje 1 komórkę).
+ */
+export type ArtifactPositionRequest = {
+    /**
+     * X
+     */
+    x: number;
+    /**
+     * Y
+     */
+    y: number;
+};
+
+/**
+ * ArtifactPublic
+ */
+export type ArtifactPublic = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Definition Id
+     */
+    definition_id: number;
+    /**
+     * X
+     */
+    x?: number | null;
+    /**
+     * Y
+     */
+    y?: number | null;
+};
+
+/**
+ * AuditIssuePublic
+ */
+export type AuditIssuePublic = {
+    /**
+     * Code
+     */
+    code: string;
+    /**
+     * Message
+     */
+    message: string;
+    /**
+     * Object Id
+     */
+    object_id: number | null;
+};
+
+/**
+ * AuditReportPublic
+ */
+export type AuditReportPublic = {
+    /**
+     * Player Id
+     */
+    player_id: number;
+    /**
+     * Ok
+     */
+    ok: boolean;
+    /**
+     * Issues
+     */
+    issues: Array<AuditIssuePublic>;
+};
+
+/**
  * Body_login-login_access_token
  */
 export type Body_login_login_access_token = {
@@ -35,6 +703,455 @@ export type Body_login_login_access_token = {
 };
 
 /**
+ * BuildingLevelUpdate
+ */
+export type BuildingLevelUpdate = {
+    /**
+     * Level
+     */
+    level: number;
+};
+
+/**
+ * CharacterClassPublic
+ */
+export type CharacterClassPublic = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Attack
+     */
+    attack: number;
+    /**
+     * Accuracy
+     */
+    accuracy: number;
+    /**
+     * Defense
+     */
+    defense: number;
+    /**
+     * Speed
+     */
+    speed: number;
+};
+
+/**
+ * CharacterDetailsPublic
+ */
+export type CharacterDetailsPublic = {
+    character: CharacterPublic;
+    character_class: CharacterClassPublic;
+    /**
+     * List Type
+     */
+    list_type: string;
+    /**
+     * Position
+     */
+    position: number;
+    /**
+     * Skills
+     */
+    skills: Array<SkillPublic>;
+    artifact: ArtifactDefinitionPublic | null;
+};
+
+/**
+ * CharacterPublic
+ */
+export type CharacterPublic = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Class Id
+     */
+    class_id: number;
+    /**
+     * Level
+     */
+    level: number;
+    /**
+     * Xp
+     */
+    xp: number;
+    /**
+     * Health
+     */
+    health: number;
+    /**
+     * Psyche
+     */
+    psyche: number;
+    /**
+     * Mana
+     */
+    mana: number | null;
+    /**
+     * Weapon Level
+     */
+    weapon_level: number;
+    /**
+     * Armor Level
+     */
+    armor_level: number;
+    /**
+     * Artifact Id
+     */
+    artifact_id: number | null;
+    /**
+     * Avatar
+     */
+    avatar: number;
+};
+
+/**
+ * CloseExpeditionRequest
+ */
+export type CloseExpeditionRequest = {
+    /**
+     * Mode
+     */
+    mode: 'failure' | 'discard';
+};
+
+/**
+ * CombatStatsPublic
+ */
+export type CombatStatsPublic = {
+    /**
+     * Attack
+     */
+    attack: number;
+    /**
+     * Accuracy
+     */
+    accuracy: number;
+    /**
+     * Defense
+     */
+    defense: number;
+    /**
+     * Speed
+     */
+    speed: number;
+    /**
+     * Damage Dealt Mult
+     */
+    damage_dealt_mult: number;
+    /**
+     * Damage Taken Mult
+     */
+    damage_taken_mult: number;
+    /**
+     * Reflect Damage
+     */
+    reflect_damage: number;
+};
+
+/**
+ * ConfirmRequest
+ */
+export type ConfirmRequest = {
+    /**
+     * Confirm
+     */
+    confirm: boolean;
+};
+
+/**
+ * EnemyPublic
+ *
+ * Przeciwnik z danych stałych (nie z bazy, 2.18), z umiejętnościami.
+ */
+export type EnemyPublic = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Level
+     */
+    level: number;
+    /**
+     * Enemy Class
+     */
+    enemy_class: string;
+    /**
+     * Is Boss
+     */
+    is_boss: boolean;
+    /**
+     * Slots
+     */
+    slots: number;
+    /**
+     * Description
+     */
+    description: string;
+    /**
+     * Health
+     */
+    health: number;
+    /**
+     * Attack
+     */
+    attack: number;
+    /**
+     * Accuracy
+     */
+    accuracy: number;
+    /**
+     * Defense
+     */
+    defense: number;
+    /**
+     * Speed
+     */
+    speed: number;
+    /**
+     * Base Xp
+     */
+    base_xp: number;
+    /**
+     * Gold Min
+     */
+    gold_min: number;
+    /**
+     * Gold Max
+     */
+    gold_max: number;
+    /**
+     * Skills
+     */
+    skills: Array<EnemySkillPublic>;
+};
+
+/**
+ * EnemySkillPublic
+ */
+export type EnemySkillPublic = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Description
+     */
+    description: string;
+    /**
+     * Target
+     */
+    target: string;
+    /**
+     * Power
+     */
+    power: number;
+    /**
+     * Duration
+     */
+    duration: number;
+    /**
+     * Cooldown
+     */
+    cooldown: number;
+    /**
+     * Effects
+     */
+    effects: string;
+};
+
+/**
+ * EquipRequest
+ */
+export type EquipRequest = {
+    /**
+     * Artifact Id
+     */
+    artifact_id: number;
+};
+
+/**
+ * ExpeditionEndPublic
+ */
+export type ExpeditionEndPublic = {
+    /**
+     * Character Level Ups
+     */
+    character_level_ups: {
+        [key: string]: number;
+    };
+    /**
+     * Player Level Ups
+     */
+    player_level_ups: number;
+    /**
+     * Level Rewards
+     */
+    level_rewards: Array<LevelRewardPublic>;
+    /**
+     * Artifacts
+     */
+    artifacts: Array<ArtifactPublic>;
+    /**
+     * Chest Items
+     */
+    chest_items: Array<ItemDefinitionPublic>;
+    /**
+     * Recruitment
+     */
+    recruitment: Array<CharacterPublic>;
+};
+
+/**
+ * ExpeditionStartPublic
+ */
+export type ExpeditionStartPublic = {
+    /**
+     * Expedition Level
+     */
+    expedition_level: number;
+    /**
+     * Party
+     */
+    party: Array<CharacterPublic>;
+};
+
+/**
+ * ExpeditionStartRequest
+ */
+export type ExpeditionStartRequest = {
+    /**
+     * State
+     */
+    state?: {
+        [key: string]: unknown;
+    };
+};
+
+/**
+ * ExpeditionStatePublic
+ */
+export type ExpeditionStatePublic = {
+    /**
+     * Level
+     */
+    level: number;
+    /**
+     * State
+     */
+    state: {
+        [key: string]: unknown;
+    };
+    /**
+     * Rewarded Fights
+     */
+    rewarded_fights: Array<string>;
+    /**
+     * Started At
+     */
+    started_at: string;
+    /**
+     * Updated At
+     */
+    updated_at: string;
+};
+
+/**
+ * ExpeditionStateUpdate
+ */
+export type ExpeditionStateUpdate = {
+    /**
+     * State
+     */
+    state: {
+        [key: string]: unknown;
+    };
+};
+
+/**
+ * FightRewardsRequest
+ */
+export type FightRewardsRequest = {
+    /**
+     * Fight Id
+     */
+    fight_id: string;
+    /**
+     * Gold
+     */
+    gold: number;
+    /**
+     * Xp
+     */
+    xp: number;
+};
+
+/**
+ * FinishRequest
+ */
+export type FinishRequest = {
+    /**
+     * Success
+     */
+    success: boolean;
+};
+
+/**
+ * GearUpgradeRequest
+ */
+export type GearUpgradeRequest = {
+    /**
+     * Part
+     */
+    part: 'weapon' | 'armor';
+};
+
+/**
+ * GoldChange
+ */
+export type GoldChange = {
+    /**
+     * Amount
+     */
+    amount: number;
+};
+
+/**
+ * GrantRequest
+ */
+export type GrantRequest = {
+    /**
+     * Definition Id
+     */
+    definition_id: number;
+    /**
+     * Count
+     */
+    count?: number;
+};
+
+/**
  * HTTPValidationError
  */
 export type HTTPValidationError = {
@@ -42,6 +1159,75 @@ export type HTTPValidationError = {
      * Detail
      */
     detail?: Array<ValidationError>;
+};
+
+/**
+ * HealRequest
+ */
+export type HealRequest = {
+    /**
+     * Part
+     */
+    part?: 'health' | 'psyche' | 'both';
+};
+
+/**
+ * HealResultPublic
+ */
+export type HealResultPublic = {
+    character: CharacterPublic;
+    /**
+     * Cost
+     */
+    cost: number;
+};
+
+/**
+ * InventoryItemCreate
+ */
+export type InventoryItemCreate = {
+    /**
+     * Definition Id
+     */
+    definition_id: number;
+    /**
+     * X
+     */
+    x: number;
+    /**
+     * Y
+     */
+    y: number;
+    /**
+     * Rotation
+     */
+    rotation?: number;
+};
+
+/**
+ * InventoryItemPublic
+ */
+export type InventoryItemPublic = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Definition Id
+     */
+    definition_id: number;
+    /**
+     * X
+     */
+    x: number;
+    /**
+     * Y
+     */
+    y: number;
+    /**
+     * Rotation
+     */
+    rotation: number;
 };
 
 /**
@@ -56,6 +1242,35 @@ export type ItemCreate = {
      * Description
      */
     description?: string | null;
+};
+
+/**
+ * ItemDefinitionPublic
+ */
+export type ItemDefinitionPublic = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Description
+     */
+    description: string;
+    /**
+     * Shape
+     */
+    shape: Array<[
+        number,
+        number
+    ]>;
+    /**
+     * Effect
+     */
+    effect: string;
 };
 
 /**
@@ -99,6 +1314,36 @@ export type ItemUpdate = {
 };
 
 /**
+ * ItemUsePublic
+ */
+export type ItemUsePublic = {
+    /**
+     * Effect
+     */
+    effect: {
+        [key: string]: number | string;
+    };
+    /**
+     * Characters
+     */
+    characters: Array<CharacterPublic>;
+};
+
+/**
+ * ItemUseRequest
+ */
+export type ItemUseRequest = {
+    /**
+     * Character Id
+     */
+    character_id?: number | null;
+    /**
+     * In Combat
+     */
+    in_combat?: boolean;
+};
+
+/**
  * ItemsPublic
  */
 export type ItemsPublic = {
@@ -113,6 +1358,79 @@ export type ItemsPublic = {
 };
 
 /**
+ * LeaderboardEntryPublic
+ */
+export type LeaderboardEntryPublic = {
+    /**
+     * Player Id
+     */
+    player_id: number;
+    /**
+     * Nick
+     */
+    nick: string;
+    /**
+     * Avatar
+     */
+    avatar: number;
+    /**
+     * Level
+     */
+    level: number;
+    stats: PlayerStatsPublic;
+};
+
+/**
+ * LevelRewardPublic
+ */
+export type LevelRewardPublic = {
+    /**
+     * Level
+     */
+    level: number;
+    /**
+     * Gold
+     */
+    gold: number;
+    /**
+     * Artifacts
+     */
+    artifacts: number;
+};
+
+/**
+ * ListEntryPublic
+ */
+export type ListEntryPublic = {
+    /**
+     * Character Id
+     */
+    character_id: number;
+    /**
+     * List Type
+     */
+    list_type: string;
+    /**
+     * Position
+     */
+    position: number;
+};
+
+/**
+ * ManaPublic
+ */
+export type ManaPublic = {
+    /**
+     * Character Id
+     */
+    character_id: number;
+    /**
+     * Mana
+     */
+    mana: number;
+};
+
+/**
  * Message
  */
 export type Message = {
@@ -120,6 +1438,20 @@ export type Message = {
      * Message
      */
     message: string;
+};
+
+/**
+ * MoveRequest
+ */
+export type MoveRequest = {
+    /**
+     * Target List
+     */
+    target_list: 'active' | 'infirmary' | 'psychiatric' | 'expedition';
+    /**
+     * Position
+     */
+    position?: number | null;
 };
 
 /**
@@ -134,6 +1466,239 @@ export type NewPassword = {
      * New Password
      */
     new_password: string;
+};
+
+/**
+ * NickUpdate
+ */
+export type NickUpdate = {
+    /**
+     * Nick
+     */
+    nick: string;
+};
+
+/**
+ * NoticePublic
+ */
+export type NoticePublic = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Kind
+     */
+    kind: string;
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * Text
+     */
+    text: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+};
+
+/**
+ * PlacementCheckPublic
+ */
+export type PlacementCheckPublic = {
+    /**
+     * Fits
+     */
+    fits: boolean;
+};
+
+/**
+ * PlacementRequest
+ */
+export type PlacementRequest = {
+    /**
+     * X
+     */
+    x: number;
+    /**
+     * Y
+     */
+    y: number;
+    /**
+     * Rotation
+     */
+    rotation?: number | null;
+};
+
+/**
+ * PlayerCreate
+ */
+export type PlayerCreate = {
+    /**
+     * Nick
+     */
+    nick: string;
+    /**
+     * Avatar
+     */
+    avatar: number;
+};
+
+/**
+ * PlayerDumpPublic
+ */
+export type PlayerDumpPublic = {
+    player: AdminPlayerPublic;
+    stats: PlayerStatsPublic;
+    /**
+     * Lists
+     */
+    lists: {
+        [key: string]: Array<CharacterDetailsPublic>;
+    };
+    /**
+     * Artifacts
+     */
+    artifacts: Array<ArtifactInfoPublic>;
+    /**
+     * Inventory
+     */
+    inventory: Array<InventoryItemPublic>;
+    /**
+     * Cemetery
+     */
+    cemetery: Array<string>;
+    expedition: ExpeditionStatePublic | null;
+    audit: AuditReportPublic;
+};
+
+/**
+ * PlayerPublic
+ */
+export type PlayerPublic = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Nick
+     */
+    nick: string;
+    /**
+     * Avatar
+     */
+    avatar: number;
+    /**
+     * Level
+     */
+    level: number;
+    /**
+     * Xp
+     */
+    xp: number;
+    /**
+     * Gold
+     */
+    gold: number;
+    /**
+     * Infirmary Capacity
+     */
+    infirmary_capacity: number;
+    /**
+     * Psychiatric Capacity
+     */
+    psychiatric_capacity: number;
+    /**
+     * Tavern Level
+     */
+    tavern_level: number;
+};
+
+/**
+ * PlayerStatsPublic
+ */
+export type PlayerStatsPublic = {
+    /**
+     * Expeditions Won
+     */
+    expeditions_won: number;
+    /**
+     * Expeditions Lost
+     */
+    expeditions_lost: number;
+    /**
+     * Characters Lost
+     */
+    characters_lost: number;
+    /**
+     * Best Expedition Level
+     */
+    best_expedition_level: number;
+    /**
+     * Fights Won
+     */
+    fights_won: number;
+    /**
+     * Total Gold Earned
+     */
+    total_gold_earned: number;
+};
+
+/**
+ * PricesPublic
+ *
+ * Cennik z config: leczenie za punkt i rozbudowa budynków.
+ *
+ * Listy kosztów rozbudowy idą po kolei od poziomu 1: element 0 to koszt
+ * przejścia z 1 na 2, element 1 z 2 na 3 itd.
+ */
+export type PricesPublic = {
+    /**
+     * Heal Health Cost
+     */
+    heal_health_cost: number;
+    /**
+     * Heal Psyche Cost
+     */
+    heal_psyche_cost: number;
+    /**
+     * Recruitment Cost
+     */
+    recruitment_cost: number;
+    /**
+     * Max Building Capacity
+     */
+    max_building_capacity: number;
+    /**
+     * Building Capacity Upgrade Costs
+     */
+    building_capacity_upgrade_costs: Array<number>;
+    /**
+     * Tavern Upgrade Costs
+     */
+    tavern_upgrade_costs: Array<number>;
+    /**
+     * Tavern Limits
+     */
+    tavern_limits: Array<number>;
+    /**
+     * Gear Upgrade Costs
+     */
+    gear_upgrade_costs: Array<number>;
+    /**
+     * Max Gear Level
+     */
+    max_gear_level: number;
+    /**
+     * Weapon Damage Bonus Per Level
+     */
+    weapon_damage_bonus_per_level: number;
+    /**
+     * Armor Defense Bonus Per Level
+     */
+    armor_defense_bonus_per_level: number;
 };
 
 /**
@@ -156,6 +1721,189 @@ export type PrivateUserCreate = {
      * Is Verified
      */
     is_verified?: boolean;
+};
+
+/**
+ * ProgressUpdate
+ */
+export type ProgressUpdate = {
+    /**
+     * Level
+     */
+    level: number;
+    /**
+     * Xp
+     */
+    xp?: number;
+};
+
+/**
+ * ResetAllRequest
+ */
+export type ResetAllRequest = {
+    /**
+     * Confirm Phrase
+     */
+    confirm_phrase: string;
+};
+
+/**
+ * RewardsPublic
+ */
+export type RewardsPublic = {
+    /**
+     * Gold
+     */
+    gold: number;
+    /**
+     * Xp
+     */
+    xp: number;
+    /**
+     * Died
+     */
+    died: Array<string>;
+};
+
+/**
+ * ServerOverviewPublic
+ */
+export type ServerOverviewPublic = {
+    /**
+     * Players
+     */
+    players: number;
+    /**
+     * Characters Total
+     */
+    characters_total: number;
+    /**
+     * Characters By List
+     */
+    characters_by_list: {
+        [key: string]: number;
+    };
+    /**
+     * Artifacts
+     */
+    artifacts: number;
+    /**
+     * Items
+     */
+    items: number;
+    /**
+     * Active Expeditions
+     */
+    active_expeditions: number;
+    /**
+     * Gold In Circulation
+     */
+    gold_in_circulation: number;
+    /**
+     * Max Player Level
+     */
+    max_player_level: number;
+    /**
+     * Server Time
+     */
+    server_time: string;
+};
+
+/**
+ * SkillPublic
+ */
+export type SkillPublic = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Class Id
+     */
+    class_id: number;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Description
+     */
+    description: string;
+    /**
+     * Target
+     */
+    target: string;
+    /**
+     * Power
+     */
+    power: number;
+    /**
+     * Duration
+     */
+    duration: number;
+    /**
+     * Cooldown
+     */
+    cooldown: number;
+    /**
+     * Effects
+     */
+    effects: string;
+};
+
+/**
+ * StatsChangeRequest
+ */
+export type StatsChangeRequest = {
+    /**
+     * Health Delta
+     */
+    health_delta?: number;
+    /**
+     * Psyche Delta
+     */
+    psyche_delta?: number;
+    /**
+     * Mana Delta
+     */
+    mana_delta?: number;
+    /**
+     * Artifact Guard Available
+     */
+    artifact_guard_available?: boolean;
+};
+
+/**
+ * StatsResultPublic
+ */
+export type StatsResultPublic = {
+    character: CharacterPublic | null;
+    /**
+     * Died
+     */
+    died: boolean;
+    /**
+     * Guard Triggered
+     */
+    guard_triggered: boolean;
+    /**
+     * Name
+     */
+    name: string;
+};
+
+/**
+ * SwapRequest
+ */
+export type SwapRequest = {
+    /**
+     * Character A Id
+     */
+    character_a_id: number;
+    /**
+     * Character B Id
+     */
+    character_b_id: number;
 };
 
 /**
@@ -207,6 +1955,10 @@ export type UserCreate = {
      */
     full_name?: string | null;
     /**
+     * Birth Date
+     */
+    birth_date?: string | null;
+    /**
      * Password
      */
     password: string;
@@ -233,6 +1985,10 @@ export type UserPublic = {
      */
     full_name?: string | null;
     /**
+     * Birth Date
+     */
+    birth_date?: string | null;
+    /**
      * Id
      */
     id: string;
@@ -258,6 +2014,10 @@ export type UserRegister = {
      * Full Name
      */
     full_name?: string | null;
+    /**
+     * Birth Date
+     */
+    birth_date: string;
 };
 
 /**
@@ -920,6 +2680,1974 @@ export type itemsUpdateItemResponses = {
 };
 
 export type itemsUpdateItemResponse = itemsUpdateItemResponses[keyof itemsUpdateItemResponses];
+
+export type gameReadPlayerData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/player';
+};
+
+export type gameReadPlayerResponses = {
+    /**
+     * Successful Response
+     */
+    200: PlayerPublic;
+};
+
+export type gameReadPlayerResponse = gameReadPlayerResponses[keyof gameReadPlayerResponses];
+
+export type gameCreatePlayerData = {
+    body: PlayerCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/player';
+};
+
+export type gameCreatePlayerErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type gameCreatePlayerError = gameCreatePlayerErrors[keyof gameCreatePlayerErrors];
+
+export type gameCreatePlayerResponses = {
+    /**
+     * Successful Response
+     */
+    201: PlayerPublic;
+};
+
+export type gameCreatePlayerResponse = gameCreatePlayerResponses[keyof gameCreatePlayerResponses];
+
+export type gameReadNoticesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/notices';
+};
+
+export type gameReadNoticesResponses = {
+    /**
+     * Response Game-Read Notices
+     *
+     * Successful Response
+     */
+    200: Array<NoticePublic>;
+};
+
+export type gameReadNoticesResponse = gameReadNoticesResponses[keyof gameReadNoticesResponses];
+
+export type gameDismissNoticeData = {
+    body?: never;
+    path: {
+        /**
+         * Notice Id
+         */
+        notice_id: number;
+    };
+    query?: never;
+    url: '/api/v1/game/notices/{notice_id}';
+};
+
+export type gameDismissNoticeErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type gameDismissNoticeError = gameDismissNoticeErrors[keyof gameDismissNoticeErrors];
+
+export type gameDismissNoticeResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type gameDismissNoticeResponse = gameDismissNoticeResponses[keyof gameDismissNoticeResponses];
+
+export type gameUpdateNickData = {
+    body: NickUpdate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/player/nick';
+};
+
+export type gameUpdateNickErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type gameUpdateNickError = gameUpdateNickErrors[keyof gameUpdateNickErrors];
+
+export type gameUpdateNickResponses = {
+    /**
+     * Successful Response
+     */
+    200: PlayerPublic;
+};
+
+export type gameUpdateNickResponse = gameUpdateNickResponses[keyof gameUpdateNickResponses];
+
+export type gameReadPlayerStatsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/player/stats';
+};
+
+export type gameReadPlayerStatsResponses = {
+    /**
+     * Successful Response
+     */
+    200: PlayerStatsPublic;
+};
+
+export type gameReadPlayerStatsResponse = gameReadPlayerStatsResponses[keyof gameReadPlayerStatsResponses];
+
+export type gameReadLeaderboardData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Limit
+         */
+        limit?: number;
+        /**
+         * Order By
+         */
+        order_by?: 'best_expedition_level' | 'expeditions_won' | 'total_gold_earned' | 'characters_lost' | 'level';
+    };
+    url: '/api/v1/game/leaderboard';
+};
+
+export type gameReadLeaderboardErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type gameReadLeaderboardError = gameReadLeaderboardErrors[keyof gameReadLeaderboardErrors];
+
+export type gameReadLeaderboardResponses = {
+    /**
+     * Response Game-Read Leaderboard
+     *
+     * Successful Response
+     */
+    200: Array<LeaderboardEntryPublic>;
+};
+
+export type gameReadLeaderboardResponse = gameReadLeaderboardResponses[keyof gameReadLeaderboardResponses];
+
+export type gameReadClassesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/catalog/classes';
+};
+
+export type gameReadClassesResponses = {
+    /**
+     * Response Game-Read Classes
+     *
+     * Successful Response
+     */
+    200: Array<CharacterClassPublic>;
+};
+
+export type gameReadClassesResponse = gameReadClassesResponses[keyof gameReadClassesResponses];
+
+export type gameReadSkillsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Class Id
+         */
+        class_id?: number | null;
+    };
+    url: '/api/v1/game/catalog/skills';
+};
+
+export type gameReadSkillsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type gameReadSkillsError = gameReadSkillsErrors[keyof gameReadSkillsErrors];
+
+export type gameReadSkillsResponses = {
+    /**
+     * Response Game-Read Skills
+     *
+     * Successful Response
+     */
+    200: Array<SkillPublic>;
+};
+
+export type gameReadSkillsResponse = gameReadSkillsResponses[keyof gameReadSkillsResponses];
+
+export type gameReadEnemyCatalogData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/catalog/enemies';
+};
+
+export type gameReadEnemyCatalogResponses = {
+    /**
+     * Response Game-Read Enemy Catalog
+     *
+     * Successful Response
+     */
+    200: Array<EnemyPublic>;
+};
+
+export type gameReadEnemyCatalogResponse = gameReadEnemyCatalogResponses[keyof gameReadEnemyCatalogResponses];
+
+export type gameReadArtifactCatalogData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/catalog/artifacts';
+};
+
+export type gameReadArtifactCatalogResponses = {
+    /**
+     * Response Game-Read Artifact Catalog
+     *
+     * Successful Response
+     */
+    200: Array<ArtifactDefinitionPublic>;
+};
+
+export type gameReadArtifactCatalogResponse = gameReadArtifactCatalogResponses[keyof gameReadArtifactCatalogResponses];
+
+export type gameReadItemCatalogData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/catalog/items';
+};
+
+export type gameReadItemCatalogResponses = {
+    /**
+     * Response Game-Read Item Catalog
+     *
+     * Successful Response
+     */
+    200: Array<ItemDefinitionPublic>;
+};
+
+export type gameReadItemCatalogResponse = gameReadItemCatalogResponses[keyof gameReadItemCatalogResponses];
+
+export type gameReadPricesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/catalog/prices';
+};
+
+export type gameReadPricesResponses = {
+    /**
+     * Successful Response
+     */
+    200: PricesPublic;
+};
+
+export type gameReadPricesResponse = gameReadPricesResponses[keyof gameReadPricesResponses];
+
+export type gameReadAllListsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/lists';
+};
+
+export type gameReadAllListsResponses = {
+    /**
+     * Successful Response
+     */
+    200: AllListsPublic;
+};
+
+export type gameReadAllListsResponse = gameReadAllListsResponses[keyof gameReadAllListsResponses];
+
+export type gameReadListData = {
+    body?: never;
+    path: {
+        /**
+         * List Type
+         */
+        list_type: 'active' | 'recruitment' | 'infirmary' | 'psychiatric' | 'expedition';
+    };
+    query?: never;
+    url: '/api/v1/game/lists/{list_type}';
+};
+
+export type gameReadListErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type gameReadListError = gameReadListErrors[keyof gameReadListErrors];
+
+export type gameReadListResponses = {
+    /**
+     * Response Game-Read List
+     *
+     * Successful Response
+     */
+    200: Array<CharacterPublic>;
+};
+
+export type gameReadListResponse = gameReadListResponses[keyof gameReadListResponses];
+
+export type gameReadCemeteryData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/cemetery';
+};
+
+export type gameReadCemeteryResponses = {
+    /**
+     * Response Game-Read Cemetery
+     *
+     * Successful Response
+     */
+    200: Array<string>;
+};
+
+export type gameReadCemeteryResponse = gameReadCemeteryResponses[keyof gameReadCemeteryResponses];
+
+export type gameReadCharacterData = {
+    body?: never;
+    path: {
+        /**
+         * Character Id
+         */
+        character_id: number;
+    };
+    query?: never;
+    url: '/api/v1/game/characters/{character_id}';
+};
+
+export type gameReadCharacterErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type gameReadCharacterError = gameReadCharacterErrors[keyof gameReadCharacterErrors];
+
+export type gameReadCharacterResponses = {
+    /**
+     * Successful Response
+     */
+    200: CharacterDetailsPublic;
+};
+
+export type gameReadCharacterResponse = gameReadCharacterResponses[keyof gameReadCharacterResponses];
+
+export type gameReadCombatStatsData = {
+    body?: never;
+    path: {
+        /**
+         * Character Id
+         */
+        character_id: number;
+    };
+    query?: never;
+    url: '/api/v1/game/characters/{character_id}/combat-stats';
+};
+
+export type gameReadCombatStatsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type gameReadCombatStatsError = gameReadCombatStatsErrors[keyof gameReadCombatStatsErrors];
+
+export type gameReadCombatStatsResponses = {
+    /**
+     * Successful Response
+     */
+    200: CombatStatsPublic;
+};
+
+export type gameReadCombatStatsResponse = gameReadCombatStatsResponses[keyof gameReadCombatStatsResponses];
+
+export type gameRecruitData = {
+    body?: never;
+    path: {
+        /**
+         * Character Id
+         */
+        character_id: number;
+    };
+    query?: never;
+    url: '/api/v1/game/characters/{character_id}/recruit';
+};
+
+export type gameRecruitErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type gameRecruitError = gameRecruitErrors[keyof gameRecruitErrors];
+
+export type gameRecruitResponses = {
+    /**
+     * Successful Response
+     */
+    200: CharacterPublic;
+};
+
+export type gameRecruitResponse = gameRecruitResponses[keyof gameRecruitResponses];
+
+export type gameMoveData = {
+    body: MoveRequest;
+    path: {
+        /**
+         * Character Id
+         */
+        character_id: number;
+    };
+    query?: never;
+    url: '/api/v1/game/characters/{character_id}/move';
+};
+
+export type gameMoveErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type gameMoveError = gameMoveErrors[keyof gameMoveErrors];
+
+export type gameMoveResponses = {
+    /**
+     * Successful Response
+     */
+    200: ListEntryPublic;
+};
+
+export type gameMoveResponse = gameMoveResponses[keyof gameMoveResponses];
+
+export type gameSwapData = {
+    body: SwapRequest;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/characters/swap';
+};
+
+export type gameSwapErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type gameSwapError = gameSwapErrors[keyof gameSwapErrors];
+
+export type gameSwapResponses = {
+    /**
+     * Response Game-Swap
+     *
+     * Successful Response
+     */
+    200: Array<ListEntryPublic>;
+};
+
+export type gameSwapResponse = gameSwapResponses[keyof gameSwapResponses];
+
+export type gameUpgradeGearData = {
+    body: GearUpgradeRequest;
+    path: {
+        /**
+         * Character Id
+         */
+        character_id: number;
+    };
+    query?: never;
+    url: '/api/v1/game/characters/{character_id}/upgrade';
+};
+
+export type gameUpgradeGearErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type gameUpgradeGearError = gameUpgradeGearErrors[keyof gameUpgradeGearErrors];
+
+export type gameUpgradeGearResponses = {
+    /**
+     * Successful Response
+     */
+    200: CharacterPublic;
+};
+
+export type gameUpgradeGearResponse = gameUpgradeGearResponses[keyof gameUpgradeGearResponses];
+
+export type gameHealData = {
+    body: HealRequest;
+    path: {
+        /**
+         * Character Id
+         */
+        character_id: number;
+    };
+    query?: never;
+    url: '/api/v1/game/characters/{character_id}/heal';
+};
+
+export type gameHealErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type gameHealError = gameHealErrors[keyof gameHealErrors];
+
+export type gameHealResponses = {
+    /**
+     * Successful Response
+     */
+    200: HealResultPublic;
+};
+
+export type gameHealResponse = gameHealResponses[keyof gameHealResponses];
+
+export type gameChangeStatsData = {
+    body: StatsChangeRequest;
+    path: {
+        /**
+         * Character Id
+         */
+        character_id: number;
+    };
+    query?: never;
+    url: '/api/v1/game/characters/{character_id}/stats';
+};
+
+export type gameChangeStatsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type gameChangeStatsError = gameChangeStatsErrors[keyof gameChangeStatsErrors];
+
+export type gameChangeStatsResponses = {
+    /**
+     * Successful Response
+     */
+    200: StatsResultPublic;
+};
+
+export type gameChangeStatsResponse = gameChangeStatsResponses[keyof gameChangeStatsResponses];
+
+export type gameUnequipData = {
+    body?: never;
+    path: {
+        /**
+         * Character Id
+         */
+        character_id: number;
+    };
+    query?: never;
+    url: '/api/v1/game/characters/{character_id}/artifact';
+};
+
+export type gameUnequipErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type gameUnequipError = gameUnequipErrors[keyof gameUnequipErrors];
+
+export type gameUnequipResponses = {
+    /**
+     * Successful Response
+     */
+    200: CharacterPublic;
+};
+
+export type gameUnequipResponse = gameUnequipResponses[keyof gameUnequipResponses];
+
+export type gameEquipData = {
+    body: EquipRequest;
+    path: {
+        /**
+         * Character Id
+         */
+        character_id: number;
+    };
+    query?: never;
+    url: '/api/v1/game/characters/{character_id}/artifact';
+};
+
+export type gameEquipErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type gameEquipError = gameEquipErrors[keyof gameEquipErrors];
+
+export type gameEquipResponses = {
+    /**
+     * Successful Response
+     */
+    200: CharacterPublic;
+};
+
+export type gameEquipResponse = gameEquipResponses[keyof gameEquipResponses];
+
+export type gameRerollData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/recruitment/reroll';
+};
+
+export type gameRerollResponses = {
+    /**
+     * Response Game-Reroll
+     *
+     * Successful Response
+     */
+    200: Array<CharacterPublic>;
+};
+
+export type gameRerollResponse = gameRerollResponses[keyof gameRerollResponses];
+
+export type gameUpgradeBuildingData = {
+    body?: never;
+    path: {
+        /**
+         * Building
+         */
+        building: 'tavern' | 'infirmary' | 'psychiatric';
+    };
+    query?: never;
+    url: '/api/v1/game/buildings/{building}/upgrade';
+};
+
+export type gameUpgradeBuildingErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type gameUpgradeBuildingError = gameUpgradeBuildingErrors[keyof gameUpgradeBuildingErrors];
+
+export type gameUpgradeBuildingResponses = {
+    /**
+     * Successful Response
+     */
+    200: PlayerPublic;
+};
+
+export type gameUpgradeBuildingResponse = gameUpgradeBuildingResponses[keyof gameUpgradeBuildingResponses];
+
+export type gameReadArtifactsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/artifacts';
+};
+
+export type gameReadArtifactsResponses = {
+    /**
+     * Response Game-Read Artifacts
+     *
+     * Successful Response
+     */
+    200: Array<ArtifactInfoPublic>;
+};
+
+export type gameReadArtifactsResponse = gameReadArtifactsResponses[keyof gameReadArtifactsResponses];
+
+export type gamePlaceArtifactData = {
+    body: ArtifactPositionRequest;
+    path: {
+        /**
+         * Artifact Id
+         */
+        artifact_id: number;
+    };
+    query?: never;
+    url: '/api/v1/game/artifacts/{artifact_id}/position';
+};
+
+export type gamePlaceArtifactErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type gamePlaceArtifactError = gamePlaceArtifactErrors[keyof gamePlaceArtifactErrors];
+
+export type gamePlaceArtifactResponses = {
+    /**
+     * Successful Response
+     */
+    200: ArtifactPublic;
+};
+
+export type gamePlaceArtifactResponse = gamePlaceArtifactResponses[keyof gamePlaceArtifactResponses];
+
+export type gameDeleteArtifactData = {
+    body?: never;
+    path: {
+        /**
+         * Artifact Id
+         */
+        artifact_id: number;
+    };
+    query?: never;
+    url: '/api/v1/game/artifacts/{artifact_id}';
+};
+
+export type gameDeleteArtifactErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type gameDeleteArtifactError = gameDeleteArtifactErrors[keyof gameDeleteArtifactErrors];
+
+export type gameDeleteArtifactResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type gameDeleteArtifactResponse = gameDeleteArtifactResponses[keyof gameDeleteArtifactResponses];
+
+export type gameReadInventoryData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/inventory';
+};
+
+export type gameReadInventoryResponses = {
+    /**
+     * Response Game-Read Inventory
+     *
+     * Successful Response
+     */
+    200: Array<InventoryItemPublic>;
+};
+
+export type gameReadInventoryResponse = gameReadInventoryResponses[keyof gameReadInventoryResponses];
+
+export type gameAddItemData = {
+    body: InventoryItemCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/inventory';
+};
+
+export type gameAddItemErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type gameAddItemError = gameAddItemErrors[keyof gameAddItemErrors];
+
+export type gameAddItemResponses = {
+    /**
+     * Successful Response
+     */
+    201: InventoryItemPublic;
+};
+
+export type gameAddItemResponse = gameAddItemResponses[keyof gameAddItemResponses];
+
+export type gamePlaceItemData = {
+    body: PlacementRequest;
+    path: {
+        /**
+         * Item Id
+         */
+        item_id: number;
+    };
+    query?: never;
+    url: '/api/v1/game/inventory/{item_id}/position';
+};
+
+export type gamePlaceItemErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type gamePlaceItemError = gamePlaceItemErrors[keyof gamePlaceItemErrors];
+
+export type gamePlaceItemResponses = {
+    /**
+     * Successful Response
+     */
+    200: InventoryItemPublic;
+};
+
+export type gamePlaceItemResponse = gamePlaceItemResponses[keyof gamePlaceItemResponses];
+
+export type gameCheckItemPlacementData = {
+    body: PlacementRequest;
+    path: {
+        /**
+         * Item Id
+         */
+        item_id: number;
+    };
+    query?: never;
+    url: '/api/v1/game/inventory/{item_id}/check';
+};
+
+export type gameCheckItemPlacementErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type gameCheckItemPlacementError = gameCheckItemPlacementErrors[keyof gameCheckItemPlacementErrors];
+
+export type gameCheckItemPlacementResponses = {
+    /**
+     * Successful Response
+     */
+    200: PlacementCheckPublic;
+};
+
+export type gameCheckItemPlacementResponse = gameCheckItemPlacementResponses[keyof gameCheckItemPlacementResponses];
+
+export type gameUseItemData = {
+    body: ItemUseRequest;
+    path: {
+        /**
+         * Item Id
+         */
+        item_id: number;
+    };
+    query?: never;
+    url: '/api/v1/game/inventory/{item_id}/use';
+};
+
+export type gameUseItemErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type gameUseItemError = gameUseItemErrors[keyof gameUseItemErrors];
+
+export type gameUseItemResponses = {
+    /**
+     * Successful Response
+     */
+    200: ItemUsePublic;
+};
+
+export type gameUseItemResponse = gameUseItemResponses[keyof gameUseItemResponses];
+
+export type gameDiscardItemData = {
+    body?: never;
+    path: {
+        /**
+         * Item Id
+         */
+        item_id: number;
+    };
+    query?: never;
+    url: '/api/v1/game/inventory/{item_id}';
+};
+
+export type gameDiscardItemErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type gameDiscardItemError = gameDiscardItemErrors[keyof gameDiscardItemErrors];
+
+export type gameDiscardItemResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type gameDiscardItemResponse = gameDiscardItemResponses[keyof gameDiscardItemResponses];
+
+export type expeditionReadExpeditionData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/expedition';
+};
+
+export type expeditionReadExpeditionResponses = {
+    /**
+     * Response Expedition-Read Expedition
+     *
+     * Successful Response
+     */
+    200: ExpeditionStatePublic | null;
+};
+
+export type expeditionReadExpeditionResponse = expeditionReadExpeditionResponses[keyof expeditionReadExpeditionResponses];
+
+export type expeditionStartData = {
+    body: ExpeditionStartRequest;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/expedition/start';
+};
+
+export type expeditionStartErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type expeditionStartError = expeditionStartErrors[keyof expeditionStartErrors];
+
+export type expeditionStartResponses = {
+    /**
+     * Successful Response
+     */
+    200: ExpeditionStartPublic;
+};
+
+export type expeditionStartResponse = expeditionStartResponses[keyof expeditionStartResponses];
+
+export type expeditionSaveStateData = {
+    body: ExpeditionStateUpdate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/expedition/state';
+};
+
+export type expeditionSaveStateErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type expeditionSaveStateError = expeditionSaveStateErrors[keyof expeditionSaveStateErrors];
+
+export type expeditionSaveStateResponses = {
+    /**
+     * Successful Response
+     */
+    200: ExpeditionStatePublic;
+};
+
+export type expeditionSaveStateResponse = expeditionSaveStateResponses[keyof expeditionSaveStateResponses];
+
+export type expeditionFightRewardsData = {
+    body: FightRewardsRequest;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/expedition/fights';
+};
+
+export type expeditionFightRewardsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type expeditionFightRewardsError = expeditionFightRewardsErrors[keyof expeditionFightRewardsErrors];
+
+export type expeditionFightRewardsResponses = {
+    /**
+     * Successful Response
+     */
+    200: RewardsPublic;
+};
+
+export type expeditionFightRewardsResponse = expeditionFightRewardsResponses[keyof expeditionFightRewardsResponses];
+
+export type expeditionManaRegenData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/expedition/mana-regen';
+};
+
+export type expeditionManaRegenResponses = {
+    /**
+     * Response Expedition-Mana Regen
+     *
+     * Successful Response
+     */
+    200: Array<ManaPublic>;
+};
+
+export type expeditionManaRegenResponse = expeditionManaRegenResponses[keyof expeditionManaRegenResponses];
+
+export type expeditionEvacuateData = {
+    body?: never;
+    path: {
+        /**
+         * Character Id
+         */
+        character_id: number;
+    };
+    query?: never;
+    url: '/api/v1/game/expedition/evacuate/{character_id}';
+};
+
+export type expeditionEvacuateErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type expeditionEvacuateError = expeditionEvacuateErrors[keyof expeditionEvacuateErrors];
+
+export type expeditionEvacuateResponses = {
+    /**
+     * Successful Response
+     */
+    200: ListEntryPublic;
+};
+
+export type expeditionEvacuateResponse = expeditionEvacuateResponses[keyof expeditionEvacuateResponses];
+
+export type expeditionFinishData = {
+    body: FinishRequest;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/expedition/finish';
+};
+
+export type expeditionFinishErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type expeditionFinishError = expeditionFinishErrors[keyof expeditionFinishErrors];
+
+export type expeditionFinishResponses = {
+    /**
+     * Successful Response
+     */
+    200: ExpeditionEndPublic;
+};
+
+export type expeditionFinishResponse = expeditionFinishResponses[keyof expeditionFinishResponses];
+
+export type arenaReadStatusData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/arena';
+};
+
+export type arenaReadStatusResponses = {
+    /**
+     * Successful Response
+     */
+    200: ArenaStatusPublic;
+};
+
+export type arenaReadStatusResponse = arenaReadStatusResponses[keyof arenaReadStatusResponses];
+
+export type arenaJoinData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/arena/join';
+};
+
+export type arenaJoinResponses = {
+    /**
+     * Successful Response
+     */
+    200: ArenaStatusPublic;
+};
+
+export type arenaJoinResponse = arenaJoinResponses[keyof arenaJoinResponses];
+
+export type arenaLeaveData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/game/arena/leave';
+};
+
+export type arenaLeaveResponses = {
+    /**
+     * Successful Response
+     */
+    200: ArenaStatusPublic;
+};
+
+export type arenaLeaveResponse = arenaLeaveResponses[keyof arenaLeaveResponses];
+
+export type arenaReadVersionData = {
+    body?: never;
+    path: {
+        /**
+         * Match Id
+         */
+        match_id: number;
+    };
+    query?: never;
+    url: '/api/v1/game/arena/matches/{match_id}/version';
+};
+
+export type arenaReadVersionErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type arenaReadVersionError = arenaReadVersionErrors[keyof arenaReadVersionErrors];
+
+export type arenaReadVersionResponses = {
+    /**
+     * Successful Response
+     */
+    200: ArenaVersionPublic;
+};
+
+export type arenaReadVersionResponse = arenaReadVersionResponses[keyof arenaReadVersionResponses];
+
+export type arenaReadMatchData = {
+    body?: never;
+    path: {
+        /**
+         * Match Id
+         */
+        match_id: number;
+    };
+    query?: never;
+    url: '/api/v1/game/arena/matches/{match_id}';
+};
+
+export type arenaReadMatchErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type arenaReadMatchError = arenaReadMatchErrors[keyof arenaReadMatchErrors];
+
+export type arenaReadMatchResponses = {
+    /**
+     * Successful Response
+     */
+    200: ArenaMatchPublic;
+};
+
+export type arenaReadMatchResponse = arenaReadMatchResponses[keyof arenaReadMatchResponses];
+
+export type arenaActionData = {
+    body: ArenaActionRequest;
+    path: {
+        /**
+         * Match Id
+         */
+        match_id: number;
+    };
+    query?: never;
+    url: '/api/v1/game/arena/matches/{match_id}/action';
+};
+
+export type arenaActionErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type arenaActionError = arenaActionErrors[keyof arenaActionErrors];
+
+export type arenaActionResponses = {
+    /**
+     * Successful Response
+     */
+    200: ArenaMatchPublic;
+};
+
+export type arenaActionResponse = arenaActionResponses[keyof arenaActionResponses];
+
+export type adminListPlayersData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Search
+         */
+        search?: string | null;
+        /**
+         * Limit
+         */
+        limit?: number;
+        /**
+         * Offset
+         */
+        offset?: number;
+    };
+    url: '/api/v1/admin/game/players';
+};
+
+export type adminListPlayersErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type adminListPlayersError = adminListPlayersErrors[keyof adminListPlayersErrors];
+
+export type adminListPlayersResponses = {
+    /**
+     * Response Admin-List Players
+     *
+     * Successful Response
+     */
+    200: Array<AdminPlayerListEntry>;
+};
+
+export type adminListPlayersResponse = adminListPlayersResponses[keyof adminListPlayersResponses];
+
+export type adminDeletePlayerProfileData = {
+    body?: never;
+    path: {
+        /**
+         * Player Id
+         */
+        player_id: number;
+    };
+    query?: {
+        /**
+         * Confirm
+         */
+        confirm?: boolean;
+    };
+    url: '/api/v1/admin/game/players/{player_id}';
+};
+
+export type adminDeletePlayerProfileErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type adminDeletePlayerProfileError = adminDeletePlayerProfileErrors[keyof adminDeletePlayerProfileErrors];
+
+export type adminDeletePlayerProfileResponses = {
+    /**
+     * Successful Response
+     */
+    200: AdminResultPublic;
+};
+
+export type adminDeletePlayerProfileResponse = adminDeletePlayerProfileResponses[keyof adminDeletePlayerProfileResponses];
+
+export type adminPlayerDumpData = {
+    body?: never;
+    path: {
+        /**
+         * Player Id
+         */
+        player_id: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/game/players/{player_id}';
+};
+
+export type adminPlayerDumpErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type adminPlayerDumpError = adminPlayerDumpErrors[keyof adminPlayerDumpErrors];
+
+export type adminPlayerDumpResponses = {
+    /**
+     * Successful Response
+     */
+    200: PlayerDumpPublic;
+};
+
+export type adminPlayerDumpResponse = adminPlayerDumpResponses[keyof adminPlayerDumpResponses];
+
+export type adminOverviewData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/game/overview';
+};
+
+export type adminOverviewResponses = {
+    /**
+     * Successful Response
+     */
+    200: ServerOverviewPublic;
+};
+
+export type adminOverviewResponse = adminOverviewResponses[keyof adminOverviewResponses];
+
+export type adminActiveExpeditionsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/game/expeditions';
+};
+
+export type adminActiveExpeditionsResponses = {
+    /**
+     * Response Admin-Active Expeditions
+     *
+     * Successful Response
+     */
+    200: Array<ActiveExpeditionPublic>;
+};
+
+export type adminActiveExpeditionsResponse = adminActiveExpeditionsResponses[keyof adminActiveExpeditionsResponses];
+
+export type adminAuditPlayerData = {
+    body?: never;
+    path: {
+        /**
+         * Player Id
+         */
+        player_id: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/game/players/{player_id}/audit';
+};
+
+export type adminAuditPlayerErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type adminAuditPlayerError = adminAuditPlayerErrors[keyof adminAuditPlayerErrors];
+
+export type adminAuditPlayerResponses = {
+    /**
+     * Successful Response
+     */
+    200: AuditReportPublic;
+};
+
+export type adminAuditPlayerResponse = adminAuditPlayerResponses[keyof adminAuditPlayerResponses];
+
+export type adminAuditAllData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Only Problems
+         */
+        only_problems?: boolean;
+    };
+    url: '/api/v1/admin/game/audit';
+};
+
+export type adminAuditAllErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type adminAuditAllError = adminAuditAllErrors[keyof adminAuditAllErrors];
+
+export type adminAuditAllResponses = {
+    /**
+     * Response Admin-Audit All
+     *
+     * Successful Response
+     */
+    200: Array<AuditReportPublic>;
+};
+
+export type adminAuditAllResponse = adminAuditAllResponses[keyof adminAuditAllResponses];
+
+export type adminGrantGoldData = {
+    body: GoldChange;
+    path: {
+        /**
+         * Player Id
+         */
+        player_id: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/game/players/{player_id}/gold';
+};
+
+export type adminGrantGoldErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type adminGrantGoldError = adminGrantGoldErrors[keyof adminGrantGoldErrors];
+
+export type adminGrantGoldResponses = {
+    /**
+     * Successful Response
+     */
+    200: AdminResultPublic;
+};
+
+export type adminGrantGoldResponse = adminGrantGoldResponses[keyof adminGrantGoldResponses];
+
+export type adminSetProgressData = {
+    body: ProgressUpdate;
+    path: {
+        /**
+         * Player Id
+         */
+        player_id: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/game/players/{player_id}/progress';
+};
+
+export type adminSetProgressErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type adminSetProgressError = adminSetProgressErrors[keyof adminSetProgressErrors];
+
+export type adminSetProgressResponses = {
+    /**
+     * Successful Response
+     */
+    200: AdminResultPublic;
+};
+
+export type adminSetProgressResponse = adminSetProgressResponses[keyof adminSetProgressResponses];
+
+export type adminSetBuildingData = {
+    body: BuildingLevelUpdate;
+    path: {
+        /**
+         * Player Id
+         */
+        player_id: number;
+        /**
+         * Building
+         */
+        building: 'tavern' | 'infirmary' | 'psychiatric';
+    };
+    query?: never;
+    url: '/api/v1/admin/game/players/{player_id}/buildings/{building}';
+};
+
+export type adminSetBuildingErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type adminSetBuildingError = adminSetBuildingErrors[keyof adminSetBuildingErrors];
+
+export type adminSetBuildingResponses = {
+    /**
+     * Successful Response
+     */
+    200: AdminResultPublic;
+};
+
+export type adminSetBuildingResponse = adminSetBuildingResponses[keyof adminSetBuildingResponses];
+
+export type adminGrantArtifactData = {
+    body: GrantRequest;
+    path: {
+        /**
+         * Player Id
+         */
+        player_id: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/game/players/{player_id}/artifacts';
+};
+
+export type adminGrantArtifactErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type adminGrantArtifactError = adminGrantArtifactErrors[keyof adminGrantArtifactErrors];
+
+export type adminGrantArtifactResponses = {
+    /**
+     * Successful Response
+     */
+    200: AdminResultPublic;
+};
+
+export type adminGrantArtifactResponse = adminGrantArtifactResponses[keyof adminGrantArtifactResponses];
+
+export type adminGrantItemData = {
+    body: GrantRequest;
+    path: {
+        /**
+         * Player Id
+         */
+        player_id: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/game/players/{player_id}/items';
+};
+
+export type adminGrantItemErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type adminGrantItemError = adminGrantItemErrors[keyof adminGrantItemErrors];
+
+export type adminGrantItemResponses = {
+    /**
+     * Successful Response
+     */
+    200: AdminResultPublic;
+};
+
+export type adminGrantItemResponse = adminGrantItemResponses[keyof adminGrantItemResponses];
+
+export type adminDeleteArtifactData = {
+    body?: never;
+    path: {
+        /**
+         * Artifact Id
+         */
+        artifact_id: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/game/artifacts/{artifact_id}';
+};
+
+export type adminDeleteArtifactErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type adminDeleteArtifactError = adminDeleteArtifactErrors[keyof adminDeleteArtifactErrors];
+
+export type adminDeleteArtifactResponses = {
+    /**
+     * Successful Response
+     */
+    200: AdminResultPublic;
+};
+
+export type adminDeleteArtifactResponse = adminDeleteArtifactResponses[keyof adminDeleteArtifactResponses];
+
+export type adminClearInventoryData = {
+    body?: never;
+    path: {
+        /**
+         * Player Id
+         */
+        player_id: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/game/players/{player_id}/inventory';
+};
+
+export type adminClearInventoryErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type adminClearInventoryError = adminClearInventoryErrors[keyof adminClearInventoryErrors];
+
+export type adminClearInventoryResponses = {
+    /**
+     * Successful Response
+     */
+    200: AdminResultPublic;
+};
+
+export type adminClearInventoryResponse = adminClearInventoryResponses[keyof adminClearInventoryResponses];
+
+export type adminCreateCharacterData = {
+    body: AdminCharacterCreate;
+    path: {
+        /**
+         * Player Id
+         */
+        player_id: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/game/players/{player_id}/characters';
+};
+
+export type adminCreateCharacterErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type adminCreateCharacterError = adminCreateCharacterErrors[keyof adminCreateCharacterErrors];
+
+export type adminCreateCharacterResponses = {
+    /**
+     * Successful Response
+     */
+    200: AdminResultPublic;
+};
+
+export type adminCreateCharacterResponse = adminCreateCharacterResponses[keyof adminCreateCharacterResponses];
+
+export type adminDeleteCharacterData = {
+    body?: never;
+    path: {
+        /**
+         * Character Id
+         */
+        character_id: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/game/characters/{character_id}';
+};
+
+export type adminDeleteCharacterErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type adminDeleteCharacterError = adminDeleteCharacterErrors[keyof adminDeleteCharacterErrors];
+
+export type adminDeleteCharacterResponses = {
+    /**
+     * Successful Response
+     */
+    200: AdminResultPublic;
+};
+
+export type adminDeleteCharacterResponse = adminDeleteCharacterResponses[keyof adminDeleteCharacterResponses];
+
+export type adminUpdateCharacterData = {
+    body: AdminCharacterUpdate;
+    path: {
+        /**
+         * Character Id
+         */
+        character_id: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/game/characters/{character_id}';
+};
+
+export type adminUpdateCharacterErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type adminUpdateCharacterError = adminUpdateCharacterErrors[keyof adminUpdateCharacterErrors];
+
+export type adminUpdateCharacterResponses = {
+    /**
+     * Successful Response
+     */
+    200: AdminResultPublic;
+};
+
+export type adminUpdateCharacterResponse = adminUpdateCharacterResponses[keyof adminUpdateCharacterResponses];
+
+export type adminHealCharacterData = {
+    body?: never;
+    path: {
+        /**
+         * Character Id
+         */
+        character_id: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/game/characters/{character_id}/heal';
+};
+
+export type adminHealCharacterErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type adminHealCharacterError = adminHealCharacterErrors[keyof adminHealCharacterErrors];
+
+export type adminHealCharacterResponses = {
+    /**
+     * Successful Response
+     */
+    200: AdminResultPublic;
+};
+
+export type adminHealCharacterResponse = adminHealCharacterResponses[keyof adminHealCharacterResponses];
+
+export type adminMoveCharacterData = {
+    body: AdminMoveRequest;
+    path: {
+        /**
+         * Character Id
+         */
+        character_id: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/game/characters/{character_id}/move';
+};
+
+export type adminMoveCharacterErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type adminMoveCharacterError = adminMoveCharacterErrors[keyof adminMoveCharacterErrors];
+
+export type adminMoveCharacterResponses = {
+    /**
+     * Successful Response
+     */
+    200: AdminResultPublic;
+};
+
+export type adminMoveCharacterResponse = adminMoveCharacterResponses[keyof adminMoveCharacterResponses];
+
+export type adminKillCharacterData = {
+    body?: never;
+    path: {
+        /**
+         * Character Id
+         */
+        character_id: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/game/characters/{character_id}/kill';
+};
+
+export type adminKillCharacterErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type adminKillCharacterError = adminKillCharacterErrors[keyof adminKillCharacterErrors];
+
+export type adminKillCharacterResponses = {
+    /**
+     * Successful Response
+     */
+    200: AdminResultPublic;
+};
+
+export type adminKillCharacterResponse = adminKillCharacterResponses[keyof adminKillCharacterResponses];
+
+export type adminRefreshRecruitmentData = {
+    body?: never;
+    path: {
+        /**
+         * Player Id
+         */
+        player_id: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/game/players/{player_id}/recruitment/refresh';
+};
+
+export type adminRefreshRecruitmentErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type adminRefreshRecruitmentError = adminRefreshRecruitmentErrors[keyof adminRefreshRecruitmentErrors];
+
+export type adminRefreshRecruitmentResponses = {
+    /**
+     * Successful Response
+     */
+    200: AdminResultPublic;
+};
+
+export type adminRefreshRecruitmentResponse = adminRefreshRecruitmentResponses[keyof adminRefreshRecruitmentResponses];
+
+export type adminCloseExpeditionData = {
+    body: CloseExpeditionRequest;
+    path: {
+        /**
+         * Player Id
+         */
+        player_id: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/game/players/{player_id}/expedition/close';
+};
+
+export type adminCloseExpeditionErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type adminCloseExpeditionError = adminCloseExpeditionErrors[keyof adminCloseExpeditionErrors];
+
+export type adminCloseExpeditionResponses = {
+    /**
+     * Successful Response
+     */
+    200: AdminResultPublic;
+};
+
+export type adminCloseExpeditionResponse = adminCloseExpeditionResponses[keyof adminCloseExpeditionResponses];
+
+export type adminResetPlayerData = {
+    body: ConfirmRequest;
+    path: {
+        /**
+         * Player Id
+         */
+        player_id: number;
+    };
+    query?: never;
+    url: '/api/v1/admin/game/players/{player_id}/reset';
+};
+
+export type adminResetPlayerErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type adminResetPlayerError = adminResetPlayerErrors[keyof adminResetPlayerErrors];
+
+export type adminResetPlayerResponses = {
+    /**
+     * Successful Response
+     */
+    200: AdminResultPublic;
+};
+
+export type adminResetPlayerResponse = adminResetPlayerResponses[keyof adminResetPlayerResponses];
+
+export type adminResetAllData = {
+    body: ResetAllRequest;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/game/reset-all';
+};
+
+export type adminResetAllErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type adminResetAllError = adminResetAllErrors[keyof adminResetAllErrors];
+
+export type adminResetAllResponses = {
+    /**
+     * Successful Response
+     */
+    200: AdminResultPublic;
+};
+
+export type adminResetAllResponse = adminResetAllResponses[keyof adminResetAllResponses];
+
+export type adminReseedData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/admin/game/static-data/reseed';
+};
+
+export type adminReseedResponses = {
+    /**
+     * Successful Response
+     */
+    200: AdminResultPublic;
+};
+
+export type adminReseedResponse = adminReseedResponses[keyof adminReseedResponses];
 
 export type privateCreateUserData = {
     body: PrivateUserCreate;

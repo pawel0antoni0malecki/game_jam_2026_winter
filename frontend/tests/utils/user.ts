@@ -10,10 +10,11 @@ export async function signUpNewUser(
 
   await page.getByTestId("full-name-input").fill(name)
   await page.getByTestId("email-input").fill(email)
+  await page.getByTestId("birth-date-input").fill("1995-03-14")
   await page.getByTestId("password-input").fill(password)
   await page.getByTestId("confirm-password-input").fill(password)
-  await page.getByRole("button", { name: "Sign Up" }).click()
-  await page.goto("/login")
+  await page.getByRole("button", { name: "Zarejestruj", exact: true }).click()
+  await page.waitForURL("/login")
 }
 
 export async function logInUser(page: Page, email: string, password: string) {
@@ -21,11 +22,10 @@ export async function logInUser(page: Page, email: string, password: string) {
 
   await page.getByTestId("email-input").fill(email)
   await page.getByTestId("password-input").fill(password)
-  await page.getByRole("button", { name: "Log In" }).click()
+  await page.getByRole("button", { name: "Zaloguj", exact: true }).click()
   await page.waitForURL("/")
-  await expect(
-    page.getByText("Welcome back, nice to see you again!"),
-  ).toBeVisible()
+  // zalogowany widzi menu użytkownika na pasku po lewej
+  await expect(page.getByTestId("user-menu")).toBeVisible()
 }
 
 export async function logOutUser(page: Page) {

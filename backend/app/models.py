@@ -1,12 +1,27 @@
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 
-from pydantic import EmailStr
+from pydantic import EmailStr, field_validator
 from sqlmodel import Field, Relationship, SQLModel
 
 
 def get_datetime_utc() -> datetime:
     return datetime.now(UTC)
+
+
+# Najwcześniejsza dopuszczalna data urodzenia przy rejestracji.
+MIN_BIRTH_DATE = date(1900, 1, 1)
+
+
+def validate_birth_date(value: date) -> date:
+    """Data urodzenia nie może być z przyszłości ani sprzed MIN_BIRTH_DATE."""
+    if value > date.today():
+        raise ValueError("Data urodzenia nie może być z przyszłości")
+    if value < MIN_BIRTH_DATE:
+        raise ValueError(
+            f"Data urodzenia nie może być wcześniejsza niż {MIN_BIRTH_DATE.isoformat()}"
+        )
+    return value
 
 
 # Shared properties
@@ -15,6 +30,8 @@ class UserBase(SQLModel):
     is_active: bool = True
     is_superuser: bool = False
     full_name: str | None = Field(default=None, max_length=255)
+    # opcjonalna w bazie: starsze konta i administrator jej nie mają
+    birth_date: date | None = None
 
 
 # Properties to receive via API on creation
@@ -26,6 +43,13 @@ class UserRegister(SQLModel):
     email: EmailStr = Field(max_length=255)
     password: str = Field(min_length=8, max_length=128)
     full_name: str | None = Field(default=None, max_length=255)
+    # przy rejestracji wymagana (format RRRR-MM-DD)
+    birth_date: date
+
+    @field_validator("birth_date")
+    @classmethod
+    def check_birth_date(cls, value: date) -> date:
+        return validate_birth_date(value)
 
 
 # Properties to receive via API on update, all are optional

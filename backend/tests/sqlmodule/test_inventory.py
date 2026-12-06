@@ -1,4 +1,4 @@
-"""Ekwipunek 12 x 8: dodawanie, układanie, używanie, niszczenie (3.10, 3.21)."""
+"""Ekwipunek (rozmiar z config, teraz 4 x 6): dodawanie, układanie, używanie, niszczenie (3.10, 3.21)."""
 
 import pytest
 from sqlmodel import Session
@@ -6,6 +6,7 @@ from sqlmodel import Session
 from app.sqlmodule import (
     add_inventory_item,
     check_inventory_placement,
+    config,
     discard_inventory_item,
     get_inventory,
     place_inventory_item,
@@ -26,40 +27,43 @@ CLEANSE = 6  # tylko w walce
 FIELD_KIT = 9  # 2 x 2, heal_health_party=25
 CRYSTAL = 11  # heal_health=60; heal_psyche=20
 
+W, H = config.INVENTORY_WIDTH, config.INVENTORY_HEIGHT
+RX, BY = W - 1, H - 1  # prawa kolumna, dolny wiersz
+
 
 def test_add_items_and_collisions(session: Session, player: Player) -> None:
     add_inventory_item(session, player.id, SMALL_POTION, 0, 0)
     with pytest.raises(InvalidPlacementError):
         add_inventory_item(session, player.id, SMALL_POTION, 0, 0)
     with pytest.raises(InvalidPlacementError):
-        add_inventory_item(session, player.id, SMALL_POTION, 12, 0)
+        add_inventory_item(session, player.id, SMALL_POTION, W, 0)
     with pytest.raises(InvalidPlacementError):
-        add_inventory_item(session, player.id, BANDAGE, 11, 0)
-    item = add_inventory_item(session, player.id, BANDAGE, 11, 0, rotation=1)
-    assert (item.x, item.y, item.rotation) == (11, 0, 1)
+        add_inventory_item(session, player.id, BANDAGE, RX, 0)
+    item = add_inventory_item(session, player.id, BANDAGE, RX, 0, rotation=1)
+    assert (item.x, item.y, item.rotation) == (RX, 0, 1)
     with pytest.raises(ValueError):
-        add_inventory_item(session, player.id, BANDAGE, 5, 5, rotation=4)
+        add_inventory_item(session, player.id, BANDAGE, 2, 2, rotation=4)
     with pytest.raises(NotFoundError):
-        add_inventory_item(session, player.id, 999, 5, 5)
+        add_inventory_item(session, player.id, 999, 2, 2)
     assert len(get_inventory(session, player.id)) == 2
 
 
 def test_place_move_and_rotate(session: Session, player: Player) -> None:
     bandage = add_inventory_item(session, player.id, BANDAGE, 0, 0)
-    add_inventory_item(session, player.id, SMALL_POTION, 5, 5)
+    add_inventory_item(session, player.id, SMALL_POTION, RX, BY)
     place_inventory_item(session, player.id, bandage.id, 1, 0)  # nachodzi na siebie: OK
     assert (bandage.x, bandage.y) == (1, 0)
     with pytest.raises(InvalidPlacementError):
-        place_inventory_item(session, player.id, bandage.id, 4, 5)
+        place_inventory_item(session, player.id, bandage.id, RX - 1, BY)  # kolizja
     assert (bandage.x, bandage.y) == (1, 0)
-    place_inventory_item(session, player.id, bandage.id, 5, 6, rotation=1)
-    assert (bandage.x, bandage.y, bandage.rotation) == (5, 6, 1)
+    place_inventory_item(session, player.id, bandage.id, 0, BY - 1, rotation=1)
+    assert (bandage.x, bandage.y, bandage.rotation) == (0, BY - 1, 1)
 
 
 def test_check_placement_does_not_save(session: Session, player: Player) -> None:
     bandage = add_inventory_item(session, player.id, BANDAGE, 0, 0)
     add_inventory_item(session, player.id, SMALL_POTION, 3, 0)
-    assert check_inventory_placement(session, player.id, bandage.id, 5, 5)
+    assert check_inventory_placement(session, player.id, bandage.id, 1, 3)
     assert not check_inventory_placement(session, player.id, bandage.id, 2, 0)
     assert check_inventory_placement(session, player.id, bandage.id, 2, 0, rotation=1)
     session.expire_all()

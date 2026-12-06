@@ -10,10 +10,12 @@ import random
 from sqlmodel import Session
 
 from app.sqlmodule import config, static_data
+from app.sqlmodule.arena import forbid_arena
 from app.sqlmodule.characters import refill_recruitment
 from app.sqlmodule.exceptions import (
     DuplicateRequestError,
     ExpeditionActiveError,
+    GameValidationError,
     InvalidMoveError,
 )
 from app.sqlmodule.helpers import (
@@ -88,6 +90,7 @@ def start_expedition(
     get_player(session, player_id, lock=True)
     if get_expedition(session, player_id) is not None:
         raise ExpeditionActiveError("Gracz ma już aktywną wyprawę")
+    forbid_arena(session, player_id)
     party = expedition_party(session, player_id)
     if not party:
         raise InvalidMoveError("Wyprawa bez postaci jest niemożliwa")
@@ -135,14 +138,18 @@ def get_expedition_state(
 def apply_fight_rewards(
     session: Session, player_id: int, fight_id: str, gold: int, xp: int
 ) -> RewardsResult:
-    """Zapisuje nagrody za wygraną walkę policzone przez klienta (3.12)."""
+    """Zapisuje nagrody za wygraną walkę policzone przez klienta (3.12).
+
+    Złoto razy config.FIGHT_GOLD_MULT (i mnożniki artefaktów drużyny)."""
     for value in (gold, xp):
         if not isinstance(value, int) or isinstance(value, bool) or value < 0:
-            raise ValueError("gold i xp muszą być nieujemnymi liczbami całkowitymi")
+            raise GameValidationError(
+                "gold i xp muszą być nieujemnymi liczbami całkowitymi"
+            )
     if not isinstance(fight_id, str) or not fight_id.strip():
-        raise ValueError("fight_id nie może być pusty")
+        raise GameValidationError("fight_id nie może być pusty")
     if len(fight_id) > config.FIGHT_ID_MAX_LENGTH:
-        raise ValueError(
+        raise GameValidationError(
             f"fight_id może mieć najwyżej {config.FIGHT_ID_MAX_LENGTH} znaków"
         )
     player = get_player(session, player_id, lock=True)
@@ -157,7 +164,7 @@ def apply_fight_rewards(
     gold_mult = 1.0
     for fx in party_effects.values():
         gold_mult *= effect_number(fx, "party_gold_mult", 1.0)
-    granted_gold = ceil_mul(gold, gold_mult)
+    granted_gold = ceil_mul(gold * config.FIGHT_GOLD_MULT, gold_mult)
     player.gold += granted_gold
     player.xp += xp
 

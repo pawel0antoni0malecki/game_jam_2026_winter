@@ -1,9 +1,10 @@
-"""Ekwipunek: siatka 12 x 8, układanie, używanie i niszczenie (3.10, 3.21)."""
+"""Ekwipunek: siatka (rozmiar w config), układanie, używanie i niszczenie (3.10, 3.21)."""
 
-from sqlmodel import Session, select
+from sqlmodel import Session, col, select
 
 from app.sqlmodule import static_data
 from app.sqlmodule.exceptions import (
+    GameValidationError,
     InvalidMoveError,
     InvalidPlacementError,
     NotFoundError,
@@ -16,7 +17,7 @@ from app.sqlmodule.helpers import (
     transactional,
     validate_rotation,
 )
-from app.sqlmodule.models import Character, InventoryItem
+from app.sqlmodule.models import Artifact, Character, InventoryItem
 from app.sqlmodule.results import ItemUseResult
 from app.sqlmodule.rules import (
     Cell,
@@ -42,7 +43,7 @@ def item_cells(item: InventoryItem) -> list[Cell]:
 def occupied_cells(
     session: Session, player_id: int, skip_item_id: int | None = None
 ) -> set[Cell]:
-    """Komórki zajęte przez przedmioty gracza (bez skip_item_id)."""
+    """Komórki zajęte przez przedmioty (bez skip_item_id) i artefakty gracza."""
     items = session.exec(
         select(InventoryItem).where(InventoryItem.player_id == player_id)
     )
@@ -50,7 +51,18 @@ def occupied_cells(
     for item in items.all():
         if item.id != skip_item_id:
             occupied.update(item_cells(item))
+    occupied.update(artifact_cells(session, player_id))
     return occupied
+
+
+def artifact_cells(session: Session, player_id: int) -> set[Cell]:
+    """Komórki ekwipunku zajęte przez artefakty gracza (po 1 komórce)."""
+    rows = session.exec(
+        select(Artifact.x, Artifact.y).where(
+            Artifact.player_id == player_id, col(Artifact.x).is_not(None)
+        )
+    ).all()
+    return {(x, y) for x, y in rows if x is not None and y is not None}
 
 
 def fits(
@@ -162,7 +174,7 @@ def use_inventory_item(
     changed: dict[int, Character] = {}
     if effect.get("target") == "character":
         if character_id is None:
-            raise ValueError("Ten przedmiot wymaga wskazania postaci")
+            raise GameValidationError("Ten przedmiot wymaga wskazania postaci")
         target = get_character(session, player_id, character_id)
         health = int(effect_number(effect, "heal_health", 0))
         psyche = int(effect_number(effect, "heal_psyche", 0))

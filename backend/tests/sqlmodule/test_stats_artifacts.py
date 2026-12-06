@@ -9,11 +9,12 @@ from app.sqlmodule import (
     equip_artifact,
     get_cemetery,
     get_player_stats,
+    place_artifact,
     unequip_artifact,
 )
+from app.sqlmodule.audit import audit_player
 from app.sqlmodule.exceptions import (
     ArtifactAlreadyEquippedError,
-    ArtifactSlotTakenError,
     InsufficientManaError,
     InvalidMoveError,
     NotFoundError,
@@ -132,8 +133,6 @@ def test_equip_unequip_delete(session: Session, player: Player) -> None:
     assert a.artifact_id == first.id
     with pytest.raises(ArtifactAlreadyEquippedError):
         equip_artifact(session, player.id, b.id, first.id)
-    with pytest.raises(ArtifactSlotTakenError):
-        equip_artifact(session, player.id, a.id, second.id)
     with pytest.raises(InvalidMoveError):
         delete_artifact(session, player.id, first.id)
     unequip_artifact(session, player.id, a.id)
@@ -152,3 +151,53 @@ def test_artifacts_of_other_player(session: Session, player: Player) -> None:
         equip_artifact(session, player.id, hero.id, foreign.id)
     with pytest.raises(NotFoundError):
         delete_artifact(session, player.id, foreign.id)
+
+
+def test_equip_swaps_with_worn_artifact(session: Session, player: Player) -> None:
+    """Nowy artefakt z szuflady (3, 2) na postać z artefaktem: stary
+    trafia do tej szuflady, nowy na postać."""
+    hero = add_character(session, player)
+    worn = add_artifact(session, player, 1)
+    equip_artifact(session, player.id, hero.id, worn.id)
+    new = add_artifact(session, player, 2)
+    place_artifact(session, player.id, new.id, 3, 2)
+
+    equip_artifact(session, player.id, hero.id, new.id)
+
+    session.expire_all()
+    assert session.get(Character, hero.id).artifact_id == new.id
+    old = session.get(Artifact, worn.id)
+    assert (old.x, old.y) == (3, 2)
+    fresh = session.get(Artifact, new.id)
+    assert (fresh.x, fresh.y) == (None, None)
+    assert audit_player(session, player.id).ok
+
+
+def test_equip_swap_from_outside_grid(session: Session, player: Player) -> None:
+    """Nowy artefakt spoza siatki: stary też ląduje poza siatką."""
+    hero = add_character(session, player)
+    worn = add_artifact(session, player, 1)
+    equip_artifact(session, player.id, hero.id, worn.id)
+    new = add_artifact(session, player, 2)
+
+    equip_artifact(session, player.id, hero.id, new.id)
+
+    session.expire_all()
+    assert session.get(Character, hero.id).artifact_id == new.id
+    old = session.get(Artifact, worn.id)
+    assert (old.x, old.y) == (None, None)
+
+
+def test_swap_back_and_forth(session: Session, player: Player) -> None:
+    hero = add_character(session, player)
+    a = add_artifact(session, player, 1)
+    b = add_artifact(session, player, 2)
+    place_artifact(session, player.id, a.id, 0, 0)
+    place_artifact(session, player.id, b.id, 1, 0)
+    equip_artifact(session, player.id, hero.id, a.id)  # (0, 0) wolne
+    equip_artifact(session, player.id, hero.id, b.id)  # a -> (1, 0)
+    equip_artifact(session, player.id, hero.id, a.id)  # b -> (1, 0)
+    session.expire_all()
+    assert session.get(Character, hero.id).artifact_id == a.id
+    moved = session.get(Artifact, b.id)
+    assert (moved.x, moved.y) == (1, 0)

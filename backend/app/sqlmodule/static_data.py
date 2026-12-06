@@ -111,7 +111,11 @@ def _load() -> _StaticData:
         ),
         item_definitions=tuple(
             ItemDefinitionData(
-                **{**r, "shape": tuple((dx, dy) for dx, dy in r["shape"])}
+                id=r["id"],
+                name=r["name"],
+                description=r["description"],
+                shape=tuple((dx, dy) for dx, dy in r["shape"]),
+                effect=r["effect"],
             )
             for r in seed_data.ITEM_DEFINITIONS
         ),

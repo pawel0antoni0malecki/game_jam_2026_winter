@@ -33,7 +33,22 @@ from app.sqlmodule.admin import (
     admin_set_character,
     admin_set_player_progress,
 )
-from app.sqlmodule.artifacts import delete_artifact, equip_artifact, unequip_artifact
+from app.sqlmodule.arena import (
+    ArenaStatus,
+    arena_action,
+    arena_match_version,
+    arena_status,
+    get_arena_match,
+    join_arena,
+    leave_arena_queue,
+    load_state,
+)
+from app.sqlmodule.artifacts import (
+    delete_artifact,
+    equip_artifact,
+    place_artifact,
+    unequip_artifact,
+)
 from app.sqlmodule.audit import audit_all_players, audit_player
 from app.sqlmodule.characters import create_character, refresh_recruitment_list
 from app.sqlmodule.expedition import (
@@ -55,6 +70,7 @@ from app.sqlmodule.inventory import (
 )
 from app.sqlmodule.leaderboard import get_leaderboard, get_player_stats
 from app.sqlmodule.lists import move_character, recruit_character, swap_characters
+from app.sqlmodule.notices import dismiss_notice, get_notices
 from app.sqlmodule.players import (
     change_nick,
     create_player_profile,
@@ -76,6 +92,16 @@ from app.sqlmodule.stats import change_character_stats
 from app.sqlmodule.upgrades import upgrade_building, upgrade_character_gear
 
 __all__ = [
+    "dismiss_notice",
+    "get_notices",
+    "ArenaStatus",
+    "arena_action",
+    "arena_match_version",
+    "arena_status",
+    "get_arena_match",
+    "join_arena",
+    "leave_arena_queue",
+    "load_state",
     "add_inventory_item",
     "admin_audit_all",
     "admin_audit_player",
@@ -113,6 +139,7 @@ __all__ = [
     "delete_artifact",
     "discard_inventory_item",
     "equip_artifact",
+    "place_artifact",
     "evacuate_character",
     "finish_expedition",
     "get_all_lists",

@@ -16,8 +16,15 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
 import { Route as LayoutAdminRouteImport } from './routes/_layout/admin'
+import { Route as LayoutArenaRouteImport } from './routes/_layout/arena'
+import { Route as LayoutBlacksmithRouteImport } from './routes/_layout/blacksmith'
+import { Route as LayoutDungeonRouteImport } from './routes/_layout/dungeon'
+import { Route as LayoutExpeditionRouteImport } from './routes/_layout/expedition'
+import { Route as LayoutInfirmaryRouteImport } from './routes/_layout/infirmary'
 import { Route as LayoutItemsRouteImport } from './routes/_layout/items'
+import { Route as LayoutPsychiatricRouteImport } from './routes/_layout/psychiatric'
 import { Route as LayoutSettingsRouteImport } from './routes/_layout/settings'
+import { Route as LayoutTavernRouteImport } from './routes/_layout/tavern'
 
 const LayoutRoute = LayoutRouteImport.update({
   id: '/_layout',
@@ -53,14 +60,49 @@ const LayoutAdminRoute = LayoutAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => LayoutRoute,
 } as any)
+const LayoutArenaRoute = LayoutArenaRouteImport.update({
+  id: '/arena',
+  path: '/arena',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutBlacksmithRoute = LayoutBlacksmithRouteImport.update({
+  id: '/blacksmith',
+  path: '/blacksmith',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutDungeonRoute = LayoutDungeonRouteImport.update({
+  id: '/dungeon',
+  path: '/dungeon',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutExpeditionRoute = LayoutExpeditionRouteImport.update({
+  id: '/expedition',
+  path: '/expedition',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutInfirmaryRoute = LayoutInfirmaryRouteImport.update({
+  id: '/infirmary',
+  path: '/infirmary',
+  getParentRoute: () => LayoutRoute,
+} as any)
 const LayoutItemsRoute = LayoutItemsRouteImport.update({
   id: '/items',
   path: '/items',
   getParentRoute: () => LayoutRoute,
 } as any)
+const LayoutPsychiatricRoute = LayoutPsychiatricRouteImport.update({
+  id: '/psychiatric',
+  path: '/psychiatric',
+  getParentRoute: () => LayoutRoute,
+} as any)
 const LayoutSettingsRoute = LayoutSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutTavernRoute = LayoutTavernRouteImport.update({
+  id: '/tavern',
+  path: '/tavern',
   getParentRoute: () => LayoutRoute,
 } as any)
 
@@ -71,8 +113,15 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/admin': typeof LayoutAdminRoute
+  '/arena': typeof LayoutArenaRoute
+  '/blacksmith': typeof LayoutBlacksmithRoute
+  '/dungeon': typeof LayoutDungeonRoute
+  '/expedition': typeof LayoutExpeditionRoute
+  '/infirmary': typeof LayoutInfirmaryRoute
   '/items': typeof LayoutItemsRoute
+  '/psychiatric': typeof LayoutPsychiatricRoute
   '/settings': typeof LayoutSettingsRoute
+  '/tavern': typeof LayoutTavernRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
@@ -80,8 +129,15 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/admin': typeof LayoutAdminRoute
+  '/arena': typeof LayoutArenaRoute
+  '/blacksmith': typeof LayoutBlacksmithRoute
+  '/dungeon': typeof LayoutDungeonRoute
+  '/expedition': typeof LayoutExpeditionRoute
+  '/infirmary': typeof LayoutInfirmaryRoute
   '/items': typeof LayoutItemsRoute
+  '/psychiatric': typeof LayoutPsychiatricRoute
   '/settings': typeof LayoutSettingsRoute
+  '/tavern': typeof LayoutTavernRoute
   '/': typeof LayoutIndexRoute
 }
 export interface FileRoutesById {
@@ -92,8 +148,15 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/_layout/admin': typeof LayoutAdminRoute
+  '/_layout/arena': typeof LayoutArenaRoute
+  '/_layout/blacksmith': typeof LayoutBlacksmithRoute
+  '/_layout/dungeon': typeof LayoutDungeonRoute
+  '/_layout/expedition': typeof LayoutExpeditionRoute
+  '/_layout/infirmary': typeof LayoutInfirmaryRoute
   '/_layout/items': typeof LayoutItemsRoute
+  '/_layout/psychiatric': typeof LayoutPsychiatricRoute
   '/_layout/settings': typeof LayoutSettingsRoute
+  '/_layout/tavern': typeof LayoutTavernRoute
   '/_layout/': typeof LayoutIndexRoute
 }
 export interface FileRouteTypes {
@@ -105,8 +168,15 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/signup'
     | '/admin'
+    | '/arena'
+    | '/blacksmith'
+    | '/dungeon'
+    | '/expedition'
+    | '/infirmary'
     | '/items'
+    | '/psychiatric'
     | '/settings'
+    | '/tavern'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/login'
@@ -114,8 +184,15 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/signup'
     | '/admin'
+    | '/arena'
+    | '/blacksmith'
+    | '/dungeon'
+    | '/expedition'
+    | '/infirmary'
     | '/items'
+    | '/psychiatric'
     | '/settings'
+    | '/tavern'
     | '/'
   id:
     | '__root__'
@@ -125,8 +202,15 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/signup'
     | '/_layout/admin'
+    | '/_layout/arena'
+    | '/_layout/blacksmith'
+    | '/_layout/dungeon'
+    | '/_layout/expedition'
+    | '/_layout/infirmary'
     | '/_layout/items'
+    | '/_layout/psychiatric'
     | '/_layout/settings'
+    | '/_layout/tavern'
     | '/_layout/'
   fileRoutesById: FileRoutesById
 }
@@ -189,11 +273,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutAdminRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/_layout/arena': {
+      id: '/_layout/arena'
+      path: '/arena'
+      fullPath: '/arena'
+      preLoaderRoute: typeof LayoutArenaRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/blacksmith': {
+      id: '/_layout/blacksmith'
+      path: '/blacksmith'
+      fullPath: '/blacksmith'
+      preLoaderRoute: typeof LayoutBlacksmithRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/dungeon': {
+      id: '/_layout/dungeon'
+      path: '/dungeon'
+      fullPath: '/dungeon'
+      preLoaderRoute: typeof LayoutDungeonRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/expedition': {
+      id: '/_layout/expedition'
+      path: '/expedition'
+      fullPath: '/expedition'
+      preLoaderRoute: typeof LayoutExpeditionRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/infirmary': {
+      id: '/_layout/infirmary'
+      path: '/infirmary'
+      fullPath: '/infirmary'
+      preLoaderRoute: typeof LayoutInfirmaryRouteImport
+      parentRoute: typeof LayoutRoute
+    }
     '/_layout/items': {
       id: '/_layout/items'
       path: '/items'
       fullPath: '/items'
       preLoaderRoute: typeof LayoutItemsRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/psychiatric': {
+      id: '/_layout/psychiatric'
+      path: '/psychiatric'
+      fullPath: '/psychiatric'
+      preLoaderRoute: typeof LayoutPsychiatricRouteImport
       parentRoute: typeof LayoutRoute
     }
     '/_layout/settings': {
@@ -203,20 +329,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutSettingsRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/_layout/tavern': {
+      id: '/_layout/tavern'
+      path: '/tavern'
+      fullPath: '/tavern'
+      preLoaderRoute: typeof LayoutTavernRouteImport
+      parentRoute: typeof LayoutRoute
+    }
   }
 }
 
 interface LayoutRouteChildren {
   LayoutAdminRoute: typeof LayoutAdminRoute
+  LayoutArenaRoute: typeof LayoutArenaRoute
+  LayoutBlacksmithRoute: typeof LayoutBlacksmithRoute
+  LayoutDungeonRoute: typeof LayoutDungeonRoute
+  LayoutExpeditionRoute: typeof LayoutExpeditionRoute
+  LayoutInfirmaryRoute: typeof LayoutInfirmaryRoute
   LayoutItemsRoute: typeof LayoutItemsRoute
+  LayoutPsychiatricRoute: typeof LayoutPsychiatricRoute
   LayoutSettingsRoute: typeof LayoutSettingsRoute
+  LayoutTavernRoute: typeof LayoutTavernRoute
   LayoutIndexRoute: typeof LayoutIndexRoute
 }
 
 const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutAdminRoute: LayoutAdminRoute,
+  LayoutArenaRoute: LayoutArenaRoute,
+  LayoutBlacksmithRoute: LayoutBlacksmithRoute,
+  LayoutDungeonRoute: LayoutDungeonRoute,
+  LayoutExpeditionRoute: LayoutExpeditionRoute,
+  LayoutInfirmaryRoute: LayoutInfirmaryRoute,
   LayoutItemsRoute: LayoutItemsRoute,
+  LayoutPsychiatricRoute: LayoutPsychiatricRoute,
   LayoutSettingsRoute: LayoutSettingsRoute,
+  LayoutTavernRoute: LayoutTavernRoute,
   LayoutIndexRoute: LayoutIndexRoute,
 }
 

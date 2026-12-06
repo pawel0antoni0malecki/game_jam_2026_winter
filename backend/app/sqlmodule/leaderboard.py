@@ -1,9 +1,12 @@
 """Statystyki gracza i ranking (NOWE)."""
 
+from typing import Any
+
 from sqlmodel import Session, col, func, select
 
 from app.sqlmodule import config
 from app.sqlmodule import helpers as h
+from app.sqlmodule.exceptions import GameValidationError
 from app.sqlmodule.models import Player, PlayerStats
 from app.sqlmodule.results import LeaderboardEntry
 
@@ -30,9 +33,14 @@ def get_leaderboard(
 ) -> list[LeaderboardEntry]:
     """Ranking: malejąco po order_by, remis: wyższy poziom gracza, potem niższe id."""
     if order_by not in ORDER_FIELDS:
-        raise ValueError(f"order_by musi być jednym z: {', '.join(ORDER_FIELDS)}")
+        raise GameValidationError(
+            f"order_by musi być jednym z: {', '.join(ORDER_FIELDS)}"
+        )
     if not 1 <= limit <= config.ADMIN_LIST_MAX_LIMIT:
-        raise ValueError(f"limit musi być od 1 do {config.ADMIN_LIST_MAX_LIMIT}")
+        raise GameValidationError(
+            f"limit musi być od 1 do {config.ADMIN_LIST_MAX_LIMIT}"
+        )
+    key: Any
     if order_by == "level":
         key = col(Player.level)
     else:

@@ -6,7 +6,7 @@ from sqlmodel import Session
 
 from app.sqlmodule import config
 from app.sqlmodule.characters import refill_recruitment
-from app.sqlmodule.exceptions import InvalidMoveError
+from app.sqlmodule.exceptions import GameValidationError, InvalidMoveError
 from app.sqlmodule.helpers import (
     forbid_active_expedition,
     get_character,
@@ -25,9 +25,9 @@ HEAL_PARTS = ("health", "psyche", "both")
 def heal_character(
     session: Session, player_id: int, character_id: int, part: str = "both"
 ) -> HealResult:
-    """Leczy postać za złoto: brakujące zdrowie * 5 + brakująca psychika * 8."""
+    """Leczy postać za złoto: zdrowie 500, psychika 800 (każde za całość)."""
     if part not in HEAL_PARTS:
-        raise ValueError("part musi być 'health', 'psyche' albo 'both'")
+        raise GameValidationError("part musi być 'health', 'psyche' albo 'both'")
     player = get_player(session, player_id, lock=True)
     forbid_active_expedition(session, player_id)
     character = get_character(session, player_id, character_id)

@@ -9,6 +9,7 @@ from fractions import Fraction
 from typing import Any, Protocol
 
 from app.sqlmodule import config
+from app.sqlmodule.exceptions import GameValidationError
 from app.sqlmodule.static_data import CharacterClassData
 
 Cell = tuple[int, int]
@@ -35,9 +36,9 @@ def parse_effects(text: str) -> dict[str, float | str]:
         key, sep, raw_value = part.partition("=")
         key, raw_value = key.strip(), raw_value.strip()
         if not sep or not key or not raw_value:
-            raise ValueError(f"Błędny efekt {part!r} w {text!r}")
+            raise GameValidationError(f"Błędny efekt {part!r} w {text!r}")
         if key in effects:
-            raise ValueError(f"Powtórzony klucz efektu {key!r} w {text!r}")
+            raise GameValidationError(f"Powtórzony klucz efektu {key!r} w {text!r}")
         try:
             effects[key] = float(raw_value)
         except ValueError:
@@ -62,7 +63,7 @@ def ceil_mul(value: int, multiplier: float) -> int:
 
 def _required(base: int, level: int) -> int:
     if level < 2:
-        raise ValueError("Wymagane xp liczy się od poziomu 2")
+        raise GameValidationError("Wymagane xp liczy się od poziomu 2")
     mult = Fraction(str(config.LEVEL_XP_MULTIPLIER))
     return math.ceil(base * mult ** (level - 2))
 
@@ -116,11 +117,12 @@ def is_near_death(health: int, psyche: int) -> bool:
 
 
 def heal_cost(missing_health: int, missing_psyche: int) -> int:
-    """Koszt leczenia za złoto."""
-    return (
-        missing_health * config.HEAL_HEALTH_COST_PER_POINT
-        + missing_psyche * config.HEAL_PSYCHE_COST_PER_POINT
-    )
+    """Koszt leczenia za złoto: stała cena za całe leczenie zdrowia
+    (lecznica) i za całe leczenie psychiki (psychiatryk), niezależnie od
+    tego, ile brakuje; 0 za to, czego nie brakuje."""
+    health = config.HEAL_HEALTH_COST if missing_health > 0 else 0
+    psyche = config.HEAL_PSYCHE_COST if missing_psyche > 0 else 0
+    return health + psyche
 
 
 # --- ekwipunek ------------------------------------------------------------------
@@ -133,7 +135,7 @@ def rotated_shape(shape: Iterable[Cell], rotation: int) -> list[Cell]:
     tak, by najmniejsze dx i dy wynosiły 0. Wynik posortowany.
     """
     if rotation not in (0, 1, 2, 3):
-        raise ValueError("rotation musi być 0, 1, 2 lub 3")
+        raise GameValidationError("rotation musi być 0, 1, 2 lub 3")
     cells = [(int(dx), int(dy)) for dx, dy in shape]
     for _ in range(rotation):
         cells = [(-dy, dx) for dx, dy in cells]
@@ -185,13 +187,13 @@ def list_limit(list_type: str, player: _PlayerLimits) -> int:
     if list_type == "recruitment":
         levels = config.TAVERN_LIMITS
         return levels.get(player.tavern_level, levels[max(levels)])
-    raise ValueError(f"Nieznana lista {list_type!r}")
+    raise GameValidationError(f"Nieznana lista {list_type!r}")
 
 
 def expedition_level(party: Sequence[_PartyMember]) -> int:
     """ceil(średnia(level + weapon_level + armor_level) * 4), co najmniej 1 (2.11)."""
     if not party:
-        raise ValueError("Drużyna nie może być pusta")
+        raise GameValidationError("Drużyna nie może być pusta")
     total = sum(m.level + m.weapon_level + m.armor_level for m in party)
     level = -(-total * config.EXPEDITION_LEVEL_MULTIPLIER // len(party))
     return max(config.MIN_EXPEDITION_LEVEL, level)

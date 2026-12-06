@@ -1,7 +1,48 @@
-@import "tailwindcss";
+/* klasy szukane tylko w src: raporty Playwrighta nie przeładowują stron w trakcie testów */
+@import "tailwindcss" source("./");
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+
+/*
+ * Paleta gry "Psychological Horror". Klasy Tailwind: bg-pustka, text-posciel,
+ * border-popiol itd. Zasady: ~70% cienie, ~25% otoczenie i światło, ~5% akcenty;
+ * czerwień tylko w kluczowych momentach; cyjan (szept) = halucynacje;
+ * sepia i świeca = wspomnienia; bez czystej bieli i czerni poza UI.
+ */
+@theme {
+  --font-gothic: "Grenze Gotisch", serif;
+
+  /* cienie */
+  --color-pustka: #0b0b0d;
+  --color-piwnica: #16181a;
+  --color-sadza: #22211f;
+  --color-popiol: #3a3836;
+
+  /* otoczenie */
+  --color-tapeta: #5e5a4f;
+  --color-plesn: #4f5a47;
+  --color-nikotyna: #8c7a4b;
+  --color-rdza: #6b3a2a;
+
+  /* światło */
+  --color-jarzeniowka: #c9d1c0;
+  --color-posciel: #d8d3c4;
+  --color-swieca: #d99a4e;
+  --color-sepia: #a38b6d;
+
+  /* akcenty */
+  --color-krew: #5c1215;
+  --color-rana: #9e1b1e;
+  --color-siniak: #3d2b47;
+  --color-zielen: #7f8c3a;
+  --color-zyla: #3c5a6b;
+
+  /* paranoja UI */
+  --color-szum: #9a9a94;
+  --color-szept: #6fa7a1;
+  --color-ostrzezenie: #b5832e;
+}
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);

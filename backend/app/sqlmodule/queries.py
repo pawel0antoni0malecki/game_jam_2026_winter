@@ -13,6 +13,7 @@ from typing import Any
 from sqlmodel import Session, SQLModel, select
 
 from app.sqlmodule import config, static_data
+from app.sqlmodule.exceptions import GameValidationError
 from app.sqlmodule.models import (
     ArtifactDefinition,
     CharacterClass,
@@ -34,7 +35,7 @@ ITEM_COUNT = 11  # 4.7, id 1-11
 def _check_ids(label: str, ids: list[int], expected_count: int) -> None:
     """Id w pliku muszą być kolejnymi liczbami 1..N (2.18)."""
     if ids != list(range(1, expected_count + 1)):
-        raise ValueError(
+        raise GameValidationError(
             f"{label}: oczekiwano id 1-{expected_count} po kolei, jest {ids}"
         )
 
@@ -42,9 +43,13 @@ def _check_ids(label: str, ids: list[int], expected_count: int) -> None:
 def _check_shape(name: str, shape: tuple[static_data.Cell, ...]) -> None:
     """Kształt przedmiotu: niepusty, bez powtórzeń, najmniejsze dx i dy = 0 (2.7)."""
     if not shape or len(set(shape)) != len(shape):
-        raise ValueError(f"Przedmiot {name!r}: pusty kształt albo powtórzone komórki")
+        raise GameValidationError(
+            f"Przedmiot {name!r}: pusty kształt albo powtórzone komórki"
+        )
     if min(dx for dx, _ in shape) != 0 or min(dy for _, dy in shape) != 0:
-        raise ValueError(f"Przedmiot {name!r}: najmniejsze dx i dy muszą wynosić 0")
+        raise GameValidationError(
+            f"Przedmiot {name!r}: najmniejsze dx i dy muszą wynosić 0"
+        )
 
 
 def validate_static_data() -> None:
@@ -52,21 +57,23 @@ def validate_static_data() -> None:
     classes = static_data.get_classes()
     _check_ids("Klasy", [c.id for c in classes], len(CLASS_NAMES))
     if tuple(c.name for c in classes) != CLASS_NAMES:
-        raise ValueError(f"Klasy: oczekiwano {CLASS_NAMES}")
+        raise GameValidationError(f"Klasy: oczekiwano {CLASS_NAMES}")
 
     skills = [s for c in classes for s in static_data.get_skills(c.id)]
     _check_ids("Umiejętności", [s.id for s in skills], len(classes) * SKILLS_PER_CLASS)
     per_class = Counter(s.class_id for s in skills)
     for c in classes:
         if per_class[c.id] != SKILLS_PER_CLASS:
-            raise ValueError(
+            raise GameValidationError(
                 f"Klasa {c.name!r} ma {per_class[c.id]} umiejętności, "
                 f"oczekiwano {SKILLS_PER_CLASS}"
             )
     targets = {t.value for t in SkillTarget}
     for s in skills:
         if s.target not in targets:
-            raise ValueError(f"Umiejętność {s.name!r}: nieznany target {s.target!r}")
+            raise GameValidationError(
+                f"Umiejętność {s.name!r}: nieznany target {s.target!r}"
+            )
         parse_effects(s.effects)
 
     artifacts = static_data.get_artifact_definitions()
@@ -93,7 +100,8 @@ def _upsert(session: Session, model: type[SQLModel], rows: list[dict[str, Any]])
     rozbieżność jest zgłaszana w logu. Zwraca liczbę wierszy w tabeli.
     """
     file_ids = {row["id"] for row in rows}
-    db_ids = set(session.exec(select(model.id)).all())  # type: ignore[attr-defined]
+    id_column = getattr(model, "id")  # noqa: B009 (model to dowolna tabela)
+    db_ids = set(session.exec(select(id_column)).all())
     extra = db_ids - file_ids
     if extra:
         logger.warning(

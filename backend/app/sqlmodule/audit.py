@@ -54,7 +54,7 @@ def audit_player(session: Session, player_id: int) -> AuditReport:
     entries = session.exec(
         select(CharacterListEntry).where(CharacterListEntry.player_id == player_id)
     ).all()
-    per_list = Counter(e.list_type for e in entries)
+    per_list = Counter(str(e.list_type) for e in entries)
     for list_type in config.LIST_TYPES:
         if per_list[list_type] > list_limit(list_type, player):
             issue(
@@ -134,6 +134,17 @@ def audit_player(session: Session, player_id: int) -> AuditReport:
         if not placement_fits(cells, occupied):
             issue("INVENTORY", "Przedmiot poza siatką albo w kolizji", item.id)
         occupied.update(cells)
+    grid_artifacts = session.exec(
+        select(Artifact)
+        .where(Artifact.player_id == player_id, col(Artifact.x).is_not(None))
+        .order_by(col(Artifact.id))
+    ).all()
+    for artifact in grid_artifacts:
+        assert artifact.x is not None and artifact.y is not None
+        cell = [(artifact.x, artifact.y)]
+        if not placement_fits(cell, occupied):
+            issue("INVENTORY", "Artefakt poza siatką albo w kolizji", artifact.id)
+        occupied.update(cell)
 
     # gracz i wyprawa
     if expedition is None:

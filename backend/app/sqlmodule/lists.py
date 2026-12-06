@@ -3,7 +3,12 @@
 from sqlmodel import Session
 
 from app.sqlmodule import config
-from app.sqlmodule.exceptions import InvalidMoveError, ListFullError
+from app.sqlmodule.exceptions import (
+    GameValidationError,
+    InsufficientGoldError,
+    InvalidMoveError,
+    ListFullError,
+)
 from app.sqlmodule.helpers import (
     ensure_list_capacity,
     first_free_position,
@@ -16,7 +21,7 @@ from app.sqlmodule.helpers import (
     transactional,
     validate_list_type,
 )
-from app.sqlmodule.models import Character, CharacterListEntry
+from app.sqlmodule.models import Character, CharacterListEntry, ListType
 
 # ZAŁOŻENIE (2.3 dokumentacji serwera): na "expedition" tylko z "active";
 # do "recruitment" nie wolno, z "recruitment" tylko przez recruit_character.
@@ -38,9 +43,11 @@ ALLOWED_MOVES: frozenset[tuple[str, str]] = frozenset(
 
 def validate_position(list_type: str, position: int) -> int:
     if not isinstance(position, int) or isinstance(position, bool) or position < 1:
-        raise ValueError("position musi być liczbą całkowitą od 1")
+        raise GameValidationError("position musi być liczbą całkowitą od 1")
     if list_type == "expedition" and position > config.MAX_EXPEDITION_SIZE:
-        raise ValueError(f"Miejsce na wyprawie to 1-{config.MAX_EXPEDITION_SIZE}")
+        raise GameValidationError(
+            f"Miejsce na wyprawie to 1-{config.MAX_EXPEDITION_SIZE}"
+        )
     return position
 
 
@@ -50,7 +57,10 @@ def place_on_list(
     target_list: str,
     position: int | None,
 ) -> CharacterListEntry:
-    """Ustawia wpis na liście (limit sprawdza wołający). Wspólne z adminem."""
+    """Ustawia wpis na liście (limit sprawdza wołający). Wspólne z adminem.
+
+    Postać wychodząca z lecznicy / psychiatryka (na inną listę) oddaje
+    graczowi złoto zapłacone za pobyt (deposit)."""
     if position is None:
         position = first_free_position(session, entry.player_id, target_list)
     else:
@@ -59,7 +69,10 @@ def place_on_list(
             raise ListFullError(
                 f"Miejsce {position} na liście {target_list} jest zajęte"
             )
-    entry.list_type = target_list
+    if entry.list_type != target_list and entry.deposit > 0:
+        get_player(session, entry.player_id, lock=True).gold += entry.deposit
+        entry.deposit = 0
+    entry.list_type = ListType(target_list)
     entry.position = position
     session.flush()
     return entry
@@ -115,6 +128,10 @@ def move_character(
 ) -> CharacterListEntry:
     """Ręczne przeniesienie postaci między listami (3.6).
 
+    Do lecznicy / psychiatryka za opłatą (config.WARD_STAY_COSTS), pobieraną
+    od razu; przy wyjściu z budynku opłata wraca. Za mało złota:
+    InsufficientGoldError i postać zostaje na miejscu.
+
     Dla "expedition" position to miejsce 1-4 (domyślnie pierwsze wolne);
     na pozostałych listach postać trafia na koniec. Gdy target_list jest
     bieżącą listą, funkcja tylko zmienia miejsce (jeśli wolne).
@@ -131,7 +148,22 @@ def move_character(
         raise InvalidMoveError(
             "Do karczmy nie wolno przenosić, a z karczmy wychodzi się przez rekrutację"
         )
-    return move_entry(session, entry, target_list, position)
+    cost = config.WARD_STAY_COSTS.get(target_list, 0)
+    if target_list == entry.list_type or cost == 0:
+        return move_entry(session, entry, target_list, position)
+    # do lecznicy / psychiatryka: opłata od razu (zwrot przy wyjściu, w tym
+    # z innego budynku: najpierw zwrot, potem nowa opłata)
+    player = get_player(session, player_id, lock=True)
+    refund = entry.deposit
+    if player.gold + refund < cost:
+        raise InsufficientGoldError(
+            f"Za mało złota: pobyt kosztuje {cost}, masz {player.gold}"
+        )
+    moved = move_entry(session, entry, target_list, position)
+    spend_gold(player, cost)
+    moved.deposit = cost
+    session.flush()
+    return moved
 
 
 def swap_entries(

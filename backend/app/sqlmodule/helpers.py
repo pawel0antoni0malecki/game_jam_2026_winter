@@ -8,7 +8,7 @@ import json
 import random
 from collections.abc import Callable
 from datetime import UTC, datetime
-from functools import wraps
+from functools import update_wrapper
 from typing import Concatenate
 
 import sqlalchemy as sa
@@ -17,6 +17,7 @@ from sqlmodel import Session, col, func, select
 from app.sqlmodule import config, static_data
 from app.sqlmodule.exceptions import (
     ExpeditionActiveError,
+    GameValidationError,
     InsufficientGoldError,
     InsufficientManaError,
     InvalidMoveError,
@@ -45,6 +46,7 @@ USER_TABLE = sa.table(
     "user",
     sa.column("id", sa.Uuid),
     sa.column("email", sa.String),
+    sa.column("birth_date", sa.Date),
 )
 
 
@@ -53,8 +55,7 @@ def transactional[**P, R](
 ) -> Callable[Concatenate[Session, P], R]:
     """Funkcja publiczna = jedna transakcja: commit albo rollback (2.0 pkt 4)."""
 
-    @wraps(fn)
-    def wrapper(session: Session, *args: P.args, **kwargs: P.kwargs) -> R:
+    def wrapper(session: Session, /, *args: P.args, **kwargs: P.kwargs) -> R:
         try:
             result = fn(session, *args, **kwargs)
             session.commit()
@@ -63,6 +64,7 @@ def transactional[**P, R](
             session.rollback()
             raise
 
+    update_wrapper(wrapper, fn)
     return wrapper
 
 
@@ -79,42 +81,46 @@ def get_rng(rng: random.Random | None) -> random.Random:
 
 def validate_list_type(list_type: str) -> str:
     if list_type not in config.LIST_TYPES:
-        raise ValueError(f"Nieznana lista {list_type!r}")
+        raise GameValidationError(f"Nieznana lista {list_type!r}")
     return list_type
 
 
 def validate_nick(nick: str) -> str:
     """Nick po obcięciu spacji: niepusty i najwyżej NICK_MAX_LENGTH znaków."""
     if not isinstance(nick, str):
-        raise ValueError("Nick musi być tekstem")
+        raise GameValidationError("Nick musi być tekstem")
     nick = nick.strip()
     if not nick:
-        raise ValueError("Nick nie może być pusty")
+        raise GameValidationError("Nick nie może być pusty")
     if len(nick) > config.NICK_MAX_LENGTH:
-        raise ValueError(f"Nick może mieć najwyżej {config.NICK_MAX_LENGTH} znaków")
+        raise GameValidationError(
+            f"Nick może mieć najwyżej {config.NICK_MAX_LENGTH} znaków"
+        )
     return nick
 
 
 def validate_rotation(rotation: int) -> int:
     if rotation not in (0, 1, 2, 3) or isinstance(rotation, bool):
-        raise ValueError("rotation musi być 0, 1, 2 lub 3")
+        raise GameValidationError("rotation musi być 0, 1, 2 lub 3")
     return rotation
 
 
 def validate_state_json(state: str) -> str:
     """Stan wyprawy: obiekt JSON do EXPEDITION_STATE_MAX_BYTES bajtów."""
     if not isinstance(state, str):
-        raise ValueError("Stan wyprawy musi być tekstem JSON")
+        raise GameValidationError("Stan wyprawy musi być tekstem JSON")
     if len(state.encode()) > config.EXPEDITION_STATE_MAX_BYTES:
-        raise ValueError(
+        raise GameValidationError(
             f"Stan wyprawy przekracza {config.EXPEDITION_STATE_MAX_BYTES} bajtów"
         )
     try:
         parsed = json.loads(state)
     except json.JSONDecodeError as exc:
-        raise ValueError(f"Stan wyprawy nie jest poprawnym JSON: {exc}") from None
+        raise GameValidationError(
+            f"Stan wyprawy nie jest poprawnym JSON: {exc}"
+        ) from None
     if not isinstance(parsed, dict):
-        raise ValueError("Stan wyprawy musi być obiektem JSON")
+        raise GameValidationError("Stan wyprawy musi być obiektem JSON")
     return state
 
 
@@ -285,6 +291,11 @@ def kill_character(session: Session, character: Character) -> None:
         if artifact is not None:
             session.delete(artifact)
             session.flush()
+    # nikt nie został: dwóch nowych bohaterów (import tutaj: characters
+    # korzysta z helpers)
+    from app.sqlmodule.characters import replace_fallen_party
+
+    replace_fallen_party(session, character.player_id)
 
 
 def delete_character_silently(session: Session, character: Character) -> None:
@@ -304,7 +315,7 @@ def change_stats(
     """Zmiana zdrowia, psychiki i many z automatyczną śmiercią (3.8), bez commita."""
     for value in (health_delta, psyche_delta, mana_delta):
         if not isinstance(value, int) or isinstance(value, bool):
-            raise ValueError("Zmiany statystyk muszą być liczbami całkowitymi")
+            raise GameValidationError("Zmiany statystyk muszą być liczbami całkowitymi")
     effects = artifact_effects(session, character)
 
     # 3. mana: sprawdzana przed jakąkolwiek zmianą (bez zapisu przy błędzie)
